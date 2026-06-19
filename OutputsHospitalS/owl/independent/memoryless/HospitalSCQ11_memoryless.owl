@@ -1,0 +1,34 @@
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Pivot class for reification
+:Cl_PublicationEvent a rdfs:Class .
+
+# Classes
+:Cl_PublicationMedium a rdfs:Class .
+:Cl_Book a rdfs:Class ;
+    rdfs:subClassOf :Cl_PublicationMedium .
+:Cl_CD a rdfs:Class ;
+    rdfs:subClassOf :Cl_PublicationMedium .
+:Cl_ArticleCollection a rdfs:Class .
+
+# Object Properties
+:hasPublicationEvent a owl:ObjectProperty ;
+    rdfs:domain :Cl_ArticleCollection ;
+    rdfs:range :Cl_PublicationEvent .
+
+:publishedMedium a owl:ObjectProperty ;
+    rdfs:domain :Cl_PublicationEvent ;
+    rdfs:range :Cl_PublicationMedium .
+
+# Data Properties
+:publicationDate a owl:DatatypeProperty ;
+    rdfs:domain :Cl_PublicationEvent ;
+    rdfs:range xsd:date .
+
+:title a owl:DatatypeProperty ;
+    rdfs:domain :Cl_ArticleCollection ;
+    rdfs:range xsd:string .

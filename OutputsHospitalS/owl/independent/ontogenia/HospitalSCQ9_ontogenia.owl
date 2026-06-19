@@ -1,0 +1,61 @@
+@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Publication rdf:type owl:Class ;
+    rdfs:label "Publication" ;
+    rdfs:comment "A general class representing any published work." .
+
+:ArticleCollection rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    rdfs:label "Article Collection" ;
+    rdfs:comment "A collection of research articles, available as book or CD." .
+
+:Article rdf:type owl:Class ;
+    rdfs:label "Article" ;
+    rdfs:comment "A research article written by an author." .
+
+:Book rdf:type owl:Class ;
+    rdfs:subClassOf :ArticleCollection ;
+    rdfs:label "Book" ;
+    rdfs:comment "A physical book containing articles." .
+
+:CD rdf:type owl:Class ;
+    rdfs:subClassOf :ArticleCollection ;
+    rdfs:label "CD" ;
+    rdfs:comment "An electronic medium containing articles." .
+
+:isComposedOf rdf:type owl:ObjectProperty ;
+    rdfs:domain :ArticleCollection ;
+    rdfs:range :Article ;
+    rdfs:label "is composed of" ;
+    rdfs:comment "Relates an article collection to the articles it contains." .
+
+:hasPart rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf :isComposedOf ;
+    rdfs:label "has part" ;
+    rdfs:comment "A specific part-whole relationship for collections." .
+
+:ArticleCollection rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :isComposedOf ;
+    owl:someValuesFrom :Article
+] .
+
+:Book owl:disjointWith :CD .
+
+:hasTitle rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Publication ;
+    rdfs:range xsd:string ;
+    rdfs:label "has title" ;
+    rdfs:comment "The title of the publication." .
+
+:hasPageCount rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Book ;
+    rdfs:range xsd:integer ;
+    rdfs:label "has page count" ;
+    rdfs:comment "The number of pages in a book." .

@@ -1,0 +1,60 @@
+@prefix : <http://www.hospital-ontology.org/ontologies/evaluation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/ontologies/evaluation#> rdf:type owl:Ontology .
+
+### Classes
+:Employee rdf:type owl:Class ;
+    rdfs:label "Employee" ;
+    rdfs:comment "A person employed by the hospital." .
+
+:Doctor rdf:type owl:Class ;
+    rdfs:subClassOf :Employee ;
+    rdfs:label "Doctor" ;
+    rdfs:comment "A medical professional who performs evaluations." .
+
+:EvaluationStatement rdf:type owl:Class ;
+    rdfs:label "Evaluation Statement" ;
+    rdfs:comment "A written assessment of an employee's performance." .
+
+### Object Properties
+:hasEvaluation rdf:type owl:ObjectProperty ;
+    rdfs:domain :Doctor ;
+    rdfs:range :EvaluationStatement ;
+    rdfs:label "has evaluation" ;
+    rdfs:comment "Links a doctor to the evaluation statement they have written." .
+
+:evaluatesEmployee rdf:type owl:ObjectProperty ;
+    rdfs:domain :EvaluationStatement ;
+    rdfs:range :Employee ;
+    rdfs:label "evaluates employee" ;
+    rdfs:comment "Links an evaluation statement to the employee being evaluated." .
+
+### Datatype Properties
+:hasContent rdf:type owl:DatatypeProperty ;
+    rdfs:domain :EvaluationStatement ;
+    rdfs:range xsd:string ;
+    rdfs:label "has content" ;
+    rdfs:comment "The text content of the evaluation statement." .
+
+### Restrictions
+:Doctor rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :hasEvaluation ;
+    owl:someValuesFrom :EvaluationStatement
+] .
+
+:EvaluationStatement rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :evaluatesEmployee ;
+    owl:someValuesFrom :Employee
+] .
+
+:EvaluationStatement rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :hasContent ;
+    owl:cardinality 1
+] .

@@ -1,0 +1,31 @@
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_SeminarEvent rdf:type rdfs:Class .
+:Cl_Hospital rdf:type rdfs:Class .
+
+# Object Properties
+:hasLocation rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_SeminarEvent ;
+    rdfs:range :Cl_Hospital .
+
+# Data Properties
+:hasDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_SeminarEvent ;
+    rdfs:range xsd:date .
+
+:hasSeminarName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_SeminarEvent ;
+    rdfs:range xsd:string .
+
+# Instances
+:Seminar_Dec2008 rdf:type :Cl_SeminarEvent ;
+    :hasSeminarName "Seminar on new articles" ;
+    :hasDate "2008-12-01"^^xsd:date ;
+    :hasLocation :Ospedale_Riunito_delle_Tre_Valli .
+
+:Ospedale_Riunito_delle_Tre_Valli rdf:type :Cl_Hospital .

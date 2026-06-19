@@ -1,0 +1,59 @@
+@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Event rdf:type owl:Class ;
+    rdfs:label "A generic class representing an occurrence in the hospital." .
+
+:Seminar rdf:type owl:Class ;
+    rdfs:subClassOf :Event ;
+    rdfs:label "A meeting for discussion or training, often involving the presentation of articles." .
+
+:Article rdf:type owl:Class ;
+    rdfs:label "A written research work or document presented or studied in the hospital." .
+
+:presentsArticle rdf:type owl:ObjectProperty ;
+    rdfs:domain :Seminar ;
+    rdfs:range :Article ;
+    rdfs:label "Relates a seminar to the articles that were presented during the event." .
+
+:SeminarWithArticlePresentation rdf:type owl:Class ;
+    rdfs:subClassOf :Seminar ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :presentsArticle ;
+        owl:someValuesFrom :Article
+    ] ;
+    rdfs:label "A seminar that is defined by the presentation of at least one article." .
+
+:MandatoryArticlePresentation rdf:type owl:Class ;
+    rdfs:subClassOf :Seminar ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :presentsArticle ;
+        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass :Article
+    ] ;
+    rdfs:label "A class representing the constraint that every seminar must have at least one article presented." .
+
+:Hospital rdf:type owl:Class ;
+    rdfs:label "A medical institution where healthcare and related events occur." .
+
+:heldAt rdf:type owl:ObjectProperty ;
+    rdfs:domain :Seminar ;
+    rdfs:range :Hospital ;
+    rdfs:label "The hospital location where the seminar was held." .
+
+:hasName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Hospital ;
+    rdfs:range xsd:string ;
+    rdfs:label "The name of the hospital." .
+
+:hasDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Event ;
+    rdfs:range xsd:date ;
+    rdfs:label "The specific date on which an event took place." .

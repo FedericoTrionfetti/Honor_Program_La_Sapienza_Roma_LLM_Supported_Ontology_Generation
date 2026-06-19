@@ -1,0 +1,16 @@
+CQ,Testo,Rif. TTL,Esito,Score Severo,Score Rilassato
+CQ01,What medical degrees does a certain person have?,HospitalSCQ1,✅ Modellata,1,1
+CQ02,During what time period did a certain person study?,HospitalSCQ2,✅ Modellata,1,1
+CQ03,When was a certain person first employed at a hospital?,HospitalSCQ3,❌ Non modellata,0,0
+CQ04,In what city is a certain hospital located?,HospitalSCQ4,⚠️ Minor Issue,0,1
+CQ05,In what country is a certain city located?,HospitalSCQ5,✅ Modellata,1,1
+CQ06,Who are the members of a certain union at a certain hospital?,HospitalSCQ6,⚠️ Minor Issue,0,1
+CQ07,What role does a certain person have within a certain union?,HospitalSCQ7,⚠️ Minor Issue,0,1
+CQ08,What is the evaluation statement given by a certain person?,HospitalSCQ8,✅ Modellata,1,1
+CQ09,What articles is a specific book or CD composed of?,HospitalSCQ9,✅ Modellata,1,1
+CQ10,How many pages does a particular book contain?,HospitalSCQ10,✅ Modellata,1,1
+CQ11,When was a certain book or CD published?,HospitalSCQ11,❌ Non modellata,0,0
+CQ12,When did a certain seminar take place?,HospitalSCQ12,❌ Non modellata,0,0
+CQ13,What articles were presented in a certain seminar?,HospitalSCQ13,⚠️ Minor Issue,0,1
+CQ14,Where did a certain seminar take place?,HospitalSCQ14,⚠️ Minor Issue,0,1
+CQ15,At least one article is always presented at each seminar.,HospitalSCQ15,✅ Modellata,1,1

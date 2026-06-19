@@ -1,0 +1,35 @@
+@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Seminar rdf:type owl:Class ;
+    rdfs:label "A meeting or event where research articles are presented." .
+
+:Article rdf:type owl:Class ;
+    rdfs:label "A research document or publication." .
+
+:presentsArticle rdf:type owl:ObjectProperty ;
+    rdfs:label "Relates a seminar to the articles presented within it." ;
+    rdfs:domain :Seminar ;
+    rdfs:range :Article .
+
+:SeminarWithPresentation rdf:type owl:Class ;
+    rdfs:label "A seminar that has at least one article presented." ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :presentsArticle ;
+        owl:someValuesFrom :Article
+    ] .
+
+:Seminar rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :presentsArticle ;
+    owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass :Article
+] .
+
+:presentsArticle rdfs:subPropertyOf owl:topObjectProperty .

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns="http://www.hospital-ontology.org/schema#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#SeminarWithDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n6d03990e03ab406ca8c7e87a4fe95ae2b1"/>
+    <rdfs:subClassOf rdf:resource="http://www.hospital-ontology.org/schema#Seminar"/>
+    <rdfs:label>A seminar that has a specific date assigned.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Seminar">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.hospital-ontology.org/schema#Event"/>
+    <rdfs:label>A meeting for discussion or training.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#hasDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#Event"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label>The date and time when an event occurred.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n6d03990e03ab406ca8c7e87a4fe95ae2b1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.hospital-ontology.org/schema#hasDate"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Seminar_Nocera_2008">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.hospital-ontology.org/schema#Seminar"/>
+    <hasDate rdf:datatype="http://www.w3.org/2001/XMLSchema#dateTime">2008-12-01T00:00:00</hasDate>
+    <rdfs:label>Seminar held in Nocera Inferiore in December 2008.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Event">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>An occurrence or happening within the hospital context.</rdfs:label>
+  </rdf:Description>
+</rdf:RDF>

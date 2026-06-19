@@ -1,0 +1,1586 @@
+cq_id,cq_text,rdf_dopo_questo_passo,raw_output,errore
+HospitalSCQ1,What medical degrees does a certain person have?,"@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Person rdf:type owl:Class ;
+    rdfs:label ""A human being involved in the hospital setting."" .
+
+:MedicalProfessional rdf:type owl:Class ;
+    rdfs:subClassOf :Person ;
+    rdfs:label ""A person who works in a medical capacity."" .
+
+:Degree rdf:type owl:Class ;
+    rdfs:label ""An academic or professional qualification."" .
+
+:MedicalDegree rdf:type owl:Class ;
+    rdfs:subClassOf :Degree ;
+    rdfs:label ""A degree specifically related to medical or nursing practice."" .
+
+:hasDegree rdf:type owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Degree ;
+    rdfs:label ""Links a person to a degree they have obtained."" .
+
+:hasMedicalDegree rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasDegree ;
+    rdfs:domain :MedicalProfessional ;
+    rdfs:range :MedicalDegree ;
+    rdfs:label ""Links a medical professional to their medical degrees."" .
+
+:Nurse rdf:type owl:Class ;
+    rdfs:subClassOf :MedicalProfessional ;
+    rdfs:label ""A medical professional specialized in nursing."" .
+
+:NursingDegree rdf:type owl:Class ;
+    rdfs:subClassOf :MedicalDegree ;
+    rdfs:label ""A degree in nursing."" .
+
+:Doctor rdf:type owl:Class ;
+    rdfs:subClassOf :MedicalProfessional ;
+    rdfs:label ""A medical professional specialized in medicine."" .
+
+:MedicalDoctorDegree rdf:type owl:Class ;
+    rdfs:subClassOf :MedicalDegree ;
+    rdfs:label ""A degree in medicine."" .
+
+:degreeName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Degree ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The name or title of the degree."" .
+
+:degreeDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Degree ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date the degree was obtained."" .
+
+:PersonWithMedicalDegree rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasMedicalDegree ;
+        owl:someValuesFrom :MedicalDegree
+    ] ;
+    rdfs:label ""A person who possesses at least one medical degree."" .
+
+:Nurse owl:disjointWith :Doctor .","@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Person rdf:type owl:Class ;
+    rdfs:label ""A human being involved in the hospital setting."" .
+
+:MedicalProfessional rdf:type owl:Class ;
+    rdfs:subClassOf :Person ;
+    rdfs:label ""A person who works in a medical capacity."" .
+
+:Degree rdf:type owl:Class ;
+    rdfs:label ""An academic or professional qualification."" .
+
+:MedicalDegree rdf:type owl:Class ;
+    rdfs:subClassOf :Degree ;
+    rdfs:label ""A degree specifically related to medical or nursing practice."" .
+
+:hasDegree rdf:type owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Degree ;
+    rdfs:label ""Links a person to a degree they have obtained."" .
+
+:hasMedicalDegree rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasDegree ;
+    rdfs:domain :MedicalProfessional ;
+    rdfs:range :MedicalDegree ;
+    rdfs:label ""Links a medical professional to their medical degrees."" .
+
+:Nurse rdf:type owl:Class ;
+    rdfs:subClassOf :MedicalProfessional ;
+    rdfs:label ""A medical professional specialized in nursing."" .
+
+:NursingDegree rdf:type owl:Class ;
+    rdfs:subClassOf :MedicalDegree ;
+    rdfs:label ""A degree in nursing."" .
+
+:Doctor rdf:type owl:Class ;
+    rdfs:subClassOf :MedicalProfessional ;
+    rdfs:label ""A medical professional specialized in medicine."" .
+
+:MedicalDoctorDegree rdf:type owl:Class ;
+    rdfs:subClassOf :MedicalDegree ;
+    rdfs:label ""A degree in medicine."" .
+
+:degreeName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Degree ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The name or title of the degree."" .
+
+:degreeDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Degree ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date the degree was obtained."" .
+
+:PersonWithMedicalDegree rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasMedicalDegree ;
+        owl:someValuesFrom :MedicalDegree
+    ] ;
+    rdfs:label ""A person who possesses at least one medical degree."" .
+
+:Nurse owl:disjointWith :Doctor .",
+HospitalSCQ2,During what time period did a certain person study for a specific degree?,"@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Person rdf:type owl:Class ;
+    rdfs:label ""A human being involved in the hospital setting."" .
+
+:Degree rdf:type owl:Class ;
+    rdfs:label ""An academic or professional qualification."" .
+
+:StudyPeriod rdf:type owl:Class ;
+    rdfs:label ""The timeframe during which a person pursues a specific degree."" .
+
+:hasStudyPeriod rdf:type owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :StudyPeriod ;
+    rdfs:label ""Links a person to the period they spent studying for a degree."" .
+
+:associatedDegree rdf:type owl:ObjectProperty ;
+    rdfs:domain :StudyPeriod ;
+    rdfs:range :Degree ;
+    rdfs:label ""Links a study period to the specific degree being pursued."" .
+
+:startDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :StudyPeriod ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date when the study period began."" .
+
+:endDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :StudyPeriod ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date when the study period ended."" .
+
+:DegreePursuit rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasStudyPeriod ;
+        owl:someValuesFrom [
+            rdf:type owl:Restriction ;
+            owl:onProperty :associatedDegree ;
+            owl:someValuesFrom :Degree
+        ]
+    ] ;
+    rdfs:label ""A class representing the activity of a person studying for a specific degree."" .
+
+:degreeName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Degree ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The name or title of the degree."" .
+
+:degreeDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Degree ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date the degree was obtained."" .","@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Person rdf:type owl:Class ;
+    rdfs:label ""A human being involved in the hospital setting."" .
+
+:Degree rdf:type owl:Class ;
+    rdfs:label ""An academic or professional qualification."" .
+
+:StudyPeriod rdf:type owl:Class ;
+    rdfs:label ""The timeframe during which a person pursues a specific degree."" .
+
+:hasStudyPeriod rdf:type owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :StudyPeriod ;
+    rdfs:label ""Links a person to the period they spent studying for a degree."" .
+
+:associatedDegree rdf:type owl:ObjectProperty ;
+    rdfs:domain :StudyPeriod ;
+    rdfs:range :Degree ;
+    rdfs:label ""Links a study period to the specific degree being pursued."" .
+
+:startDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :StudyPeriod ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date when the study period began."" .
+
+:endDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :StudyPeriod ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date when the study period ended."" .
+
+:DegreePursuit rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasStudyPeriod ;
+        owl:someValuesFrom [
+            rdf:type owl:Restriction ;
+            owl:onProperty :associatedDegree ;
+            owl:someValuesFrom :Degree
+        ]
+    ] ;
+    rdfs:label ""A class representing the activity of a person studying for a specific degree."" .
+
+:degreeName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Degree ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The name or title of the degree."" .
+
+:degreeDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Degree ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date the degree was obtained."" .",
+HospitalSCQ3,When was a certain person first employed at a certain hospital?,"@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Person rdf:type owl:Class ;
+    rdfs:label ""A human being involved in the hospital setting."" .
+
+:Hospital rdf:type owl:Class ;
+    rdfs:label ""A healthcare institution where medical services are provided."" .
+
+:Employment rdf:type owl:Class ;
+    rdfs:label ""The state or period of being employed by a hospital."" .
+
+:hasEmployment rdf:type owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Employment ;
+    rdfs:label ""Links a person to their employment record."" .
+
+:employedAt rdf:type owl:ObjectProperty ;
+    rdfs:domain :Employment ;
+    rdfs:range :Hospital ;
+    rdfs:label ""Links an employment record to the hospital where the person works."" .
+
+:startDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Employment ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date when the employment began."" .
+
+:FirstEmployment rdf:type owl:Class ;
+    rdfs:subClassOf :Employment ;
+    rdfs:label ""The initial employment record of a person."" .
+
+:PersonWithEmployment rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasEmployment ;
+        owl:someValuesFrom :Employment
+    ] ;
+    rdfs:label ""A person who has at least one employment record."" .
+
+:hospitalName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Hospital ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The name of the hospital."" .
+
+:personName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The name of the person."" .","@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Person rdf:type owl:Class ;
+    rdfs:label ""A human being involved in the hospital setting."" .
+
+:Hospital rdf:type owl:Class ;
+    rdfs:label ""A healthcare institution where medical services are provided."" .
+
+:Employment rdf:type owl:Class ;
+    rdfs:label ""The state or period of being employed by a hospital."" .
+
+:hasEmployment rdf:type owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Employment ;
+    rdfs:label ""Links a person to their employment record."" .
+
+:employedAt rdf:type owl:ObjectProperty ;
+    rdfs:domain :Employment ;
+    rdfs:range :Hospital ;
+    rdfs:label ""Links an employment record to the hospital where the person works."" .
+
+:startDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Employment ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date when the employment began."" .
+
+:FirstEmployment rdf:type owl:Class ;
+    rdfs:subClassOf :Employment ;
+    rdfs:label ""The initial employment record of a person."" .
+
+:PersonWithEmployment rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasEmployment ;
+        owl:someValuesFrom :Employment
+    ] ;
+    rdfs:label ""A person who has at least one employment record."" .
+
+:hospitalName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Hospital ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The name of the hospital."" .
+
+:personName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Person ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The name of the person."" .",
+HospitalSCQ4,In what city is a certain hospital located?,"@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Hospital rdf:type owl:Class ;
+    rdfs:label ""A healthcare institution where medical services are provided."" .
+
+:City rdf:type owl:Class ;
+    rdfs:label ""A large human settlement."" .
+
+:locatedIn rdf:type owl:ObjectProperty ;
+    rdfs:domain :Hospital ;
+    rdfs:range :City ;
+    rdfs:label ""Links a hospital to the city where it is located."" .
+
+:cityName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :City ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The name of the city."" .
+
+:hospitalName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Hospital ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The name of the hospital."" .
+
+:HospitalWithLocation rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :locatedIn ;
+        owl:someValuesFrom :City
+    ] ;
+    rdfs:label ""A hospital that has a defined location in a city."" .
+
+:ItalianHospital rdf:type owl:Class ;
+    rdfs:subClassOf :Hospital ;
+    rdfs:label ""A hospital located in Italy."" .","@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Hospital rdf:type owl:Class ;
+    rdfs:label ""A healthcare institution where medical services are provided."" .
+
+:City rdf:type owl:Class ;
+    rdfs:label ""A large human settlement."" .
+
+:locatedIn rdf:type owl:ObjectProperty ;
+    rdfs:domain :Hospital ;
+    rdfs:range :City ;
+    rdfs:label ""Links a hospital to the city where it is located."" .
+
+:cityName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :City ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The name of the city."" .
+
+:hospitalName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Hospital ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The name of the hospital."" .
+
+:HospitalWithLocation rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :locatedIn ;
+        owl:someValuesFrom :City
+    ] ;
+    rdfs:label ""A hospital that has a defined location in a city."" .
+
+:ItalianHospital rdf:type owl:Class ;
+    rdfs:subClassOf :Hospital ;
+    rdfs:label ""A hospital located in Italy."" .",
+HospitalSCQ5,In what country is a certain city located?,"@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:City rdf:type owl:Class ;
+    rdfs:label ""A large human settlement."" .
+
+:Country rdf:type owl:Class ;
+    rdfs:label ""A sovereign state or nation."" .
+
+:locatedInCountry rdf:type owl:ObjectProperty ;
+    rdfs:domain :City ;
+    rdfs:range :Country ;
+    rdfs:label ""Links a city to the country where it is located."" .
+
+:cityName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :City ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The name of the city."" .
+
+:countryName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Country ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The name of the country."" .
+
+:CityWithCountry rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :locatedInCountry ;
+        owl:someValuesFrom :Country
+    ] ;
+    rdfs:label ""A city that has a defined location in a country."" .
+
+:ItalianCity rdf:type owl:Class ;
+    rdfs:subClassOf :City ;
+    rdfs:label ""A city located in Italy."" .
+
+:Italy rdf:type owl:NamedIndividual , :Country ;
+    :countryName ""Italy"" ;
+    rdfs:label ""The country of Italy."" .","@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:City rdf:type owl:Class ;
+    rdfs:label ""A large human settlement."" .
+
+:Country rdf:type owl:Class ;
+    rdfs:label ""A sovereign state or nation."" .
+
+:locatedInCountry rdf:type owl:ObjectProperty ;
+    rdfs:domain :City ;
+    rdfs:range :Country ;
+    rdfs:label ""Links a city to the country where it is located."" .
+
+:cityName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :City ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The name of the city."" .
+
+:countryName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Country ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The name of the country."" .
+
+:CityWithCountry rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :locatedInCountry ;
+        owl:someValuesFrom :Country
+    ] ;
+    rdfs:label ""A city that has a defined location in a country."" .
+
+:ItalianCity rdf:type owl:Class ;
+    rdfs:subClassOf :City ;
+    rdfs:label ""A city located in Italy."" .
+
+:Italy rdf:type owl:NamedIndividual , :Country ;
+    :countryName ""Italy"" ;
+    rdfs:label ""The country of Italy."" .",
+HospitalSCQ6,Who are the members of a certain union at a certain point in time?,"@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/2002/07/rdf-schema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Person rdf:type owl:Class ;
+    rdfs:label ""An individual human being."" .
+
+:Employee rdf:type owl:Class ;
+    rdfs:subClassOf :Person ;
+    rdfs:label ""A person employed by the hospital."" .
+
+:Union rdf:type owl:Class ;
+    rdfs:label ""An organization of workers formed to protect and further their rights and interests."" .
+
+:Membership rdf:type owl:Class ;
+    rdfs:label ""A formal association between an employee and a union during a specific time interval."" .
+
+:hasMembership rdf:type owl:ObjectProperty ;
+    rdfs:domain :Employee ;
+    rdfs:range :Membership ;
+    rdfs:label ""Links an employee to their union membership record."" .
+
+:memberOfUnion rdf:type owl:ObjectProperty ;
+    rdfs:domain :Membership ;
+    rdfs:range :Union ;
+    rdfs:label ""Links a membership record to the specific union."" .
+
+:startDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Membership ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date the membership began."" .
+
+:endDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Membership ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date the membership ended (if applicable)."" .
+
+:UnionMemberAtTime rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :memberOfUnion ;
+        owl:someValuesFrom :Union
+    ] ;
+    rdfs:label ""An employee who is a member of a union at a specific point in time."" .
+
+:UnionRepresentative rdf:type owl:Class ;
+    rdfs:subClassOf :Employee ;
+    rdfs:label ""An employee who acts as a representative for a union."" .
+
+:representsUnion rdf:type owl:ObjectProperty ;
+    rdfs:domain :UnionRepresentative ;
+    rdfs:range :Union ;
+    rdfs:label ""Links a representative to the union they represent."" .","@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/2002/07/rdf-schema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Person rdf:type owl:Class ;
+    rdfs:label ""An individual human being."" .
+
+:Employee rdf:type owl:Class ;
+    rdfs:subClassOf :Person ;
+    rdfs:label ""A person employed by the hospital."" .
+
+:Union rdf:type owl:Class ;
+    rdfs:label ""An organization of workers formed to protect and further their rights and interests."" .
+
+:Membership rdf:type owl:Class ;
+    rdfs:label ""A formal association between an employee and a union during a specific time interval."" .
+
+:hasMembership rdf:type owl:ObjectProperty ;
+    rdfs:domain :Employee ;
+    rdfs:range :Membership ;
+    rdfs:label ""Links an employee to their union membership record."" .
+
+:memberOfUnion rdf:type owl:ObjectProperty ;
+    rdfs:domain :Membership ;
+    rdfs:range :Union ;
+    rdfs:label ""Links a membership record to the specific union."" .
+
+:startDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Membership ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date the membership began."" .
+
+:endDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Membership ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date the membership ended (if applicable)."" .
+
+:UnionMemberAtTime rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :memberOfUnion ;
+        owl:someValuesFrom :Union
+    ] ;
+    rdfs:label ""An employee who is a member of a union at a specific point in time."" .
+
+:UnionRepresentative rdf:type owl:Class ;
+    rdfs:subClassOf :Employee ;
+    rdfs:label ""An employee who acts as a representative for a union."" .
+
+:representsUnion rdf:type owl:ObjectProperty ;
+    rdfs:domain :UnionRepresentative ;
+    rdfs:range :Union ;
+    rdfs:label ""Links a representative to the union they represent."" .",
+HospitalSCQ7,What role does a certain person have within a certain union group at a certain point in time?,"@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Person rdf:type owl:Class ;
+    rdfs:label ""An individual human being."" .
+
+:Employee rdf:type owl:Class ;
+    rdfs:subClassOf :Person ;
+    rdfs:label ""A person employed by the hospital."" .
+
+:Union rdf:type owl:Class ;
+    rdfs:label ""An organization of workers formed to protect and further their rights and interests."" .
+
+:Role rdf:type owl:Class ;
+    rdfs:label ""A specific function or capacity held by a person within a union context."" .
+
+:UnionRole rdf:type owl:Class ;
+    rdfs:subClassOf :Role ;
+    rdfs:label ""A role specifically related to union activities, such as representative."" .
+
+:UnionMembership rdf:type owl:Class ;
+    rdfs:label ""A formal association between an employee and a union during a specific time interval."" .
+
+:hasUnionMembership rdf:type owl:ObjectProperty ;
+    rdfs:domain :Employee ;
+    rdfs:range :UnionMembership ;
+    rdfs:label ""Links an employee to their union membership record."" .
+
+:membershipInUnion rdf:type owl:ObjectProperty ;
+    rdfs:domain :UnionMembership ;
+    rdfs:range :Union ;
+    rdfs:label ""Links a membership record to the specific union."" .
+
+:hasRoleAtTime rdf:type owl:ObjectProperty ;
+    rdfs:domain :UnionMembership ;
+    rdfs:range :UnionRole ;
+    rdfs:label ""Links a membership record to a specific role held during that period."" .
+
+:roleStartDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :UnionMembership ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date the role or membership began."" .
+
+:roleEndDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :UnionMembership ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date the role or membership ended."" .
+
+:UnionRepresentative rdf:type owl:Class ;
+    rdfs:subClassOf :UnionRole ;
+    rdfs:label ""An employee who acts as a representative for a union."" .
+
+:PersonInUnionRoleAtTime rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasUnionMembership ;
+        owl:someValuesFrom [
+            rdf:type owl:Restriction ;
+            owl:onProperty :hasRoleAtTime ;
+            owl:someValuesFrom :UnionRole
+        ]
+    ] ;
+    rdfs:label ""A class representing a person holding a specific role in a union at a given time."" .","@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Person rdf:type owl:Class ;
+    rdfs:label ""An individual human being."" .
+
+:Employee rdf:type owl:Class ;
+    rdfs:subClassOf :Person ;
+    rdfs:label ""A person employed by the hospital."" .
+
+:Union rdf:type owl:Class ;
+    rdfs:label ""An organization of workers formed to protect and further their rights and interests."" .
+
+:Role rdf:type owl:Class ;
+    rdfs:label ""A specific function or capacity held by a person within a union context."" .
+
+:UnionRole rdf:type owl:Class ;
+    rdfs:subClassOf :Role ;
+    rdfs:label ""A role specifically related to union activities, such as representative."" .
+
+:UnionMembership rdf:type owl:Class ;
+    rdfs:label ""A formal association between an employee and a union during a specific time interval."" .
+
+:hasUnionMembership rdf:type owl:ObjectProperty ;
+    rdfs:domain :Employee ;
+    rdfs:range :UnionMembership ;
+    rdfs:label ""Links an employee to their union membership record."" .
+
+:membershipInUnion rdf:type owl:ObjectProperty ;
+    rdfs:domain :UnionMembership ;
+    rdfs:range :Union ;
+    rdfs:label ""Links a membership record to the specific union."" .
+
+:hasRoleAtTime rdf:type owl:ObjectProperty ;
+    rdfs:domain :UnionMembership ;
+    rdfs:range :UnionRole ;
+    rdfs:label ""Links a membership record to a specific role held during that period."" .
+
+:roleStartDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :UnionMembership ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date the role or membership began."" .
+
+:roleEndDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :UnionMembership ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date the role or membership ended."" .
+
+:UnionRepresentative rdf:type owl:Class ;
+    rdfs:subClassOf :UnionRole ;
+    rdfs:label ""An employee who acts as a representative for a union."" .
+
+:PersonInUnionRoleAtTime rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasUnionMembership ;
+        owl:someValuesFrom [
+            rdf:type owl:Restriction ;
+            owl:onProperty :hasRoleAtTime ;
+            owl:someValuesFrom :UnionRole
+        ]
+    ] ;
+    rdfs:label ""A class representing a person holding a specific role in a union at a given time."" .",
+HospitalSCQ8,What is the evaluation statement given by a certain doctor for a certain employee?,"@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2001/XMLSchema-instance#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Person rdf:type owl:Class ;
+    rdfs:label ""An individual human being."" .
+
+:Employee rdf:type owl:Class ;
+    rdfs:subClassOf :Person ;
+    rdfs:label ""A person employed by the hospital."" .
+
+:Doctor rdf:type owl:Class ;
+    rdfs:subClassOf :Employee ;
+    rdfs:label ""A medical professional who evaluates other employees."" .
+
+:EvaluationStatement rdf:type owl:Class ;
+    rdfs:label ""A written assessment or statement regarding an employee's performance."" .
+
+:evaluationContent rdf:type owl:DatatypeProperty ;
+    rdfs:domain :EvaluationStatement ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The text content of the evaluation."" .
+
+:evaluationDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :EvaluationStatement ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date the evaluation was written."" .
+
+:hasEvaluator rdf:type owl:ObjectProperty ;
+    rdfs:domain :EvaluationStatement ;
+    rdfs:range :Doctor ;
+    rdfs:label ""Links an evaluation to the doctor who performed it."" .
+
+:hasSubject rdf:type owl:ObjectProperty ;
+    rdfs:domain :EvaluationStatement ;
+    rdfs:range :Employee ;
+    rdfs:label ""Links an evaluation to the employee being evaluated."" .
+
+:EvaluationRecord rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasEvaluator ;
+        owl:someValuesFrom :Doctor
+    ] ;
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasSubject ;
+        owl:someValuesFrom :Employee
+    ] ;
+    rdfs:label ""A record representing the evaluation of an employee by a doctor."" .","@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2001/XMLSchema-instance#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Person rdf:type owl:Class ;
+    rdfs:label ""An individual human being."" .
+
+:Employee rdf:type owl:Class ;
+    rdfs:subClassOf :Person ;
+    rdfs:label ""A person employed by the hospital."" .
+
+:Doctor rdf:type owl:Class ;
+    rdfs:subClassOf :Employee ;
+    rdfs:label ""A medical professional who evaluates other employees."" .
+
+:EvaluationStatement rdf:type owl:Class ;
+    rdfs:label ""A written assessment or statement regarding an employee's performance."" .
+
+:evaluationContent rdf:type owl:DatatypeProperty ;
+    rdfs:domain :EvaluationStatement ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The text content of the evaluation."" .
+
+:evaluationDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :EvaluationStatement ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date the evaluation was written."" .
+
+:hasEvaluator rdf:type owl:ObjectProperty ;
+    rdfs:domain :EvaluationStatement ;
+    rdfs:range :Doctor ;
+    rdfs:label ""Links an evaluation to the doctor who performed it."" .
+
+:hasSubject rdf:type owl:ObjectProperty ;
+    rdfs:domain :EvaluationStatement ;
+    rdfs:range :Employee ;
+    rdfs:label ""Links an evaluation to the employee being evaluated."" .
+
+:EvaluationRecord rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasEvaluator ;
+        owl:someValuesFrom :Doctor
+    ] ;
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasSubject ;
+        owl:someValuesFrom :Employee
+    ] ;
+    rdfs:label ""A record representing the evaluation of an employee by a doctor."" .",
+HospitalSCQ9,What articles is a specific book or CD composed of?,"@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Publication rdf:type owl:Class ;
+    rdfs:label ""A general class for published works."" .
+
+:Article rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    rdfs:label ""A scholarly or professional piece of writing."" .
+
+:ArticleCollection rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    rdfs:label ""A collection of articles, such as a book or CD."" .
+
+:Book rdf:type owl:Class ;
+    rdfs:subClassOf :ArticleCollection ;
+    rdfs:label ""A printed version of an article collection."" .
+
+:CD rdf:type owl:Class ;
+    rdfs:subClassOf :ArticleCollection ;
+    rdfs:label ""An electronic version of an article collection."" .
+
+:hasArticle rdf:type owl:ObjectProperty ;
+    rdfs:domain :ArticleCollection ;
+    rdfs:range :Article ;
+    rdfs:label ""Links an article collection to the articles it contains."" .
+
+:isContainedIn rdf:type owl:ObjectProperty ;
+    owl:inverseOf :hasArticle ;
+    rdfs:domain :Article ;
+    rdfs:range :ArticleCollection ;
+    rdfs:label ""Links an article to the collection it belongs to."" .
+
+:pageCount rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Book ;
+    rdfs:range xsd:integer ;
+    rdfs:label ""The total number of pages in a book."" .
+
+:ArticleCollectionComposition rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasArticle ;
+        owl:someValuesFrom :Article
+    ] ;
+    rdfs:subClassOf :ArticleCollection ;
+    rdfs:label ""A collection defined by the articles it contains."" .
+
+:Book owl:disjointWith :CD .","@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Publication rdf:type owl:Class ;
+    rdfs:label ""A general class for published works."" .
+
+:Article rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    rdfs:label ""A scholarly or professional piece of writing."" .
+
+:ArticleCollection rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    rdfs:label ""A collection of articles, such as a book or CD."" .
+
+:Book rdf:type owl:Class ;
+    rdfs:subClassOf :ArticleCollection ;
+    rdfs:label ""A printed version of an article collection."" .
+
+:CD rdf:type owl:Class ;
+    rdfs:subClassOf :ArticleCollection ;
+    rdfs:label ""An electronic version of an article collection."" .
+
+:hasArticle rdf:type owl:ObjectProperty ;
+    rdfs:domain :ArticleCollection ;
+    rdfs:range :Article ;
+    rdfs:label ""Links an article collection to the articles it contains."" .
+
+:isContainedIn rdf:type owl:ObjectProperty ;
+    owl:inverseOf :hasArticle ;
+    rdfs:domain :Article ;
+    rdfs:range :ArticleCollection ;
+    rdfs:label ""Links an article to the collection it belongs to."" .
+
+:pageCount rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Book ;
+    rdfs:range xsd:integer ;
+    rdfs:label ""The total number of pages in a book."" .
+
+:ArticleCollectionComposition rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasArticle ;
+        owl:someValuesFrom :Article
+    ] ;
+    rdfs:subClassOf :ArticleCollection ;
+    rdfs:label ""A collection defined by the articles it contains."" .
+
+:Book owl:disjointWith :CD .",
+HospitalSCQ10,How many pages does a particular book contain?,"@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Publication rdf:type owl:Class ;
+    rdfs:label ""A general class for published works."" .
+
+:Article rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    rdfs:label ""A scholarly or professional piece of writing."" .
+
+:ArticleCollection rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    rdfs:label ""A collection of articles, such as a book or CD."" .
+
+:Book rdf:type owl:Class ;
+    rdfs:subClassOf :ArticleCollection ;
+    rdfs:label ""A printed version of an article collection."" .
+
+:CD rdf:type owl:Class ;
+    rdfs:subClassOf :ArticleCollection ;
+    rdfs:label ""An electronic version of an article collection."" .
+
+:hasArticle rdf:type owl:ObjectProperty ;
+    rdfs:domain :ArticleCollection ;
+    rdfs:range :Article ;
+    rdfs:label ""Links an article collection to the articles it contains."" .
+
+:isContainedIn rdf:type owl:ObjectProperty ;
+    owl:inverseOf :hasArticle ;
+    rdfs:domain :Article ;
+    rdfs:range :ArticleCollection ;
+    rdfs:label ""Links an article to the collection it belongs to."" .
+
+:pageCount rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Book ;
+    rdfs:range xsd:integer ;
+    rdfs:label ""The total number of pages in a book."" .
+
+:BookWithPageCount rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :pageCount ;
+        owl:someValuesFrom xsd:integer
+    ] ;
+    rdfs:subClassOf :Book ;
+    rdfs:label ""A book that has a defined number of pages."" .
+
+:Book owl:disjointWith :CD .","@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Publication rdf:type owl:Class ;
+    rdfs:label ""A general class for published works."" .
+
+:Article rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    rdfs:label ""A scholarly or professional piece of writing."" .
+
+:ArticleCollection rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    rdfs:label ""A collection of articles, such as a book or CD."" .
+
+:Book rdf:type owl:Class ;
+    rdfs:subClassOf :ArticleCollection ;
+    rdfs:label ""A printed version of an article collection."" .
+
+:CD rdf:type owl:Class ;
+    rdfs:subClassOf :ArticleCollection ;
+    rdfs:label ""An electronic version of an article collection."" .
+
+:hasArticle rdf:type owl:ObjectProperty ;
+    rdfs:domain :ArticleCollection ;
+    rdfs:range :Article ;
+    rdfs:label ""Links an article collection to the articles it contains."" .
+
+:isContainedIn rdf:type owl:ObjectProperty ;
+    owl:inverseOf :hasArticle ;
+    rdfs:domain :Article ;
+    rdfs:range :ArticleCollection ;
+    rdfs:label ""Links an article to the collection it belongs to."" .
+
+:pageCount rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Book ;
+    rdfs:range xsd:integer ;
+    rdfs:label ""The total number of pages in a book."" .
+
+:BookWithPageCount rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :pageCount ;
+        owl:someValuesFrom xsd:integer
+    ] ;
+    rdfs:subClassOf :Book ;
+    rdfs:label ""A book that has a defined number of pages."" .
+
+:Book owl:disjointWith :CD .",
+HospitalSCQ11,When was a certain book or CD published?,"@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Publication rdf:type owl:Class ;
+    rdfs:label ""A general class for published works."" .
+
+:ArticleCollection rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    rdfs:label ""A collection of articles, such as a book or CD."" .
+
+:Book rdf:type owl:Class ;
+    rdfs:subClassOf :ArticleCollection ;
+    owl:disjointWith :CD ;
+    rdfs:label ""A printed version of an article collection."" .
+
+:CD rdf:type owl:Class ;
+    rdfs:subClassOf :ArticleCollection ;
+    rdfs:label ""An electronic version of an article collection."" .
+
+:publicationDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ArticleCollection ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date on which an article collection was published."" .
+
+:PublishedWork rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :publicationDate ;
+        owl:someValuesFrom xsd:date
+    ] ;
+    rdfs:subClassOf :ArticleCollection ;
+    rdfs:label ""An article collection that has a specific publication date."" .
+
+:hasPublicationYear rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ArticleCollection ;
+    rdfs:range xsd:integer ;
+    rdfs:label ""The year in which an article collection was published."" .
+
+:PublicationYearRestriction rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasPublicationYear ;
+        owl:someValuesFrom xsd:integer
+    ] ;
+    rdfs:subClassOf :ArticleCollection ;
+    rdfs:label ""An article collection associated with a publication year."" .","@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Publication rdf:type owl:Class ;
+    rdfs:label ""A general class for published works."" .
+
+:ArticleCollection rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    rdfs:label ""A collection of articles, such as a book or CD."" .
+
+:Book rdf:type owl:Class ;
+    rdfs:subClassOf :ArticleCollection ;
+    owl:disjointWith :CD ;
+    rdfs:label ""A printed version of an article collection."" .
+
+:CD rdf:type owl:Class ;
+    rdfs:subClassOf :ArticleCollection ;
+    rdfs:label ""An electronic version of an article collection."" .
+
+:publicationDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ArticleCollection ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The date on which an article collection was published."" .
+
+:PublishedWork rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :publicationDate ;
+        owl:someValuesFrom xsd:date
+    ] ;
+    rdfs:subClassOf :ArticleCollection ;
+    rdfs:label ""An article collection that has a specific publication date."" .
+
+:hasPublicationYear rdf:type owl:DatatypeProperty ;
+    rdfs:domain :ArticleCollection ;
+    rdfs:range xsd:integer ;
+    rdfs:label ""The year in which an article collection was published."" .
+
+:PublicationYearRestriction rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasPublicationYear ;
+        owl:someValuesFrom xsd:integer
+    ] ;
+    rdfs:subClassOf :ArticleCollection ;
+    rdfs:label ""An article collection associated with a publication year."" .",
+HospitalSCQ12,When did a certain seminar take place?,"@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Event rdf:type owl:Class ;
+    rdfs:label ""A generic class representing an occurrence in the hospital."" .
+
+:Seminar rdf:type owl:Class ;
+    rdfs:subClassOf :Event ;
+    rdfs:label ""A meeting for discussion or training, often involving the presentation of articles."" .
+
+:hasDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Event ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The specific date on which an event took place."" .
+
+:DatedEvent rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasDate ;
+        owl:someValuesFrom xsd:date
+    ] ;
+    rdfs:subClassOf :Event ;
+    rdfs:label ""An event that is associated with a specific calendar date."" .
+
+:SeminarDateRestriction rdf:type owl:Class ;
+    rdfs:subClassOf :Seminar , [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasDate ;
+        owl:someValuesFrom xsd:date
+    ] ;
+    rdfs:label ""A seminar that has a defined date."" .
+
+:heldAt rdf:type owl:ObjectProperty ;
+    rdfs:domain :Seminar ;
+    rdfs:range :Hospital ;
+    rdfs:label ""The hospital location where the seminar was held."" .
+
+:Hospital rdf:type owl:Class ;
+    rdfs:label ""A medical institution where healthcare and related events occur."" .","@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Event rdf:type owl:Class ;
+    rdfs:label ""A generic class representing an occurrence in the hospital."" .
+
+:Seminar rdf:type owl:Class ;
+    rdfs:subClassOf :Event ;
+    rdfs:label ""A meeting for discussion or training, often involving the presentation of articles."" .
+
+:hasDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Event ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The specific date on which an event took place."" .
+
+:DatedEvent rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasDate ;
+        owl:someValuesFrom xsd:date
+    ] ;
+    rdfs:subClassOf :Event ;
+    rdfs:label ""An event that is associated with a specific calendar date."" .
+
+:SeminarDateRestriction rdf:type owl:Class ;
+    rdfs:subClassOf :Seminar , [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasDate ;
+        owl:someValuesFrom xsd:date
+    ] ;
+    rdfs:label ""A seminar that has a defined date."" .
+
+:heldAt rdf:type owl:ObjectProperty ;
+    rdfs:domain :Seminar ;
+    rdfs:range :Hospital ;
+    rdfs:label ""The hospital location where the seminar was held."" .
+
+:Hospital rdf:type owl:Class ;
+    rdfs:label ""A medical institution where healthcare and related events occur."" .",
+HospitalSCQ13,What articles were presented in a certain seminar?,"@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Article rdf:type owl:Class ;
+    rdfs:label ""A written research work or document presented or studied in the hospital."" .
+
+:Seminar rdf:type owl:Class ;
+    rdfs:subClassOf :Event ;
+    rdfs:label ""A meeting for discussion or training, often involving the presentation of articles."" .
+
+:Event rdf:type owl:Class ;
+    rdfs:label ""A generic class representing an occurrence in the hospital."" .
+
+:presentsArticle rdf:type owl:ObjectProperty ;
+    rdfs:domain :Seminar ;
+    rdfs:range :Article ;
+    rdfs:label ""Relates a seminar to the articles that were presented during the event."" .
+
+:SeminarWithPresentedArticles rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :presentsArticle ;
+        owl:someValuesFrom :Article
+    ] ;
+    rdfs:subClassOf :Seminar ;
+    rdfs:label ""A seminar that has at least one article presented."" .
+
+:hasTitle rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Article ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The title of the research article."" .
+
+:hasDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Event ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The specific date on which an event took place."" .
+
+:heldAt rdf:type owl:ObjectProperty ;
+    rdfs:domain :Seminar ;
+    rdfs:range :Hospital ;
+    rdfs:label ""The hospital location where the seminar was held."" .
+
+:Hospital rdf:type owl:Class ;
+    rdfs:label ""A medical institution where healthcare and related events occur."" .","@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Article rdf:type owl:Class ;
+    rdfs:label ""A written research work or document presented or studied in the hospital."" .
+
+:Seminar rdf:type owl:Class ;
+    rdfs:subClassOf :Event ;
+    rdfs:label ""A meeting for discussion or training, often involving the presentation of articles."" .
+
+:Event rdf:type owl:Class ;
+    rdfs:label ""A generic class representing an occurrence in the hospital."" .
+
+:presentsArticle rdf:type owl:ObjectProperty ;
+    rdfs:domain :Seminar ;
+    rdfs:range :Article ;
+    rdfs:label ""Relates a seminar to the articles that were presented during the event."" .
+
+:SeminarWithPresentedArticles rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :presentsArticle ;
+        owl:someValuesFrom :Article
+    ] ;
+    rdfs:subClassOf :Seminar ;
+    rdfs:label ""A seminar that has at least one article presented."" .
+
+:hasTitle rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Article ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The title of the research article."" .
+
+:hasDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Event ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The specific date on which an event took place."" .
+
+:heldAt rdf:type owl:ObjectProperty ;
+    rdfs:domain :Seminar ;
+    rdfs:range :Hospital ;
+    rdfs:label ""The hospital location where the seminar was held."" .
+
+:Hospital rdf:type owl:Class ;
+    rdfs:label ""A medical institution where healthcare and related events occur."" .",
+HospitalSCQ14,Where did a certain seminar take place?,"@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Event rdf:type owl:Class ;
+    rdfs:label ""A generic class representing an occurrence in the hospital."" .
+
+:Seminar rdf:type owl:Class ;
+    rdfs:subClassOf :Event ;
+    rdfs:label ""A meeting for discussion or training, often involving the presentation of articles."" .
+
+:Hospital rdf:type owl:Class ;
+    rdfs:label ""A medical institution where healthcare and related events occur."" .
+
+:heldAt rdf:type owl:ObjectProperty ;
+    rdfs:domain :Seminar ;
+    rdfs:range :Hospital ;
+    rdfs:label ""The hospital location where the seminar was held."" .
+
+:SeminarLocationRestriction rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :heldAt ;
+        owl:someValuesFrom :Hospital
+    ] ;
+    rdfs:subClassOf :Seminar ;
+    rdfs:label ""A seminar that is associated with a specific hospital location."" .
+
+:hasName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Hospital ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The name of the hospital."" .
+
+:hasDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Event ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The specific date on which an event took place."" .
+
+:Article rdf:type owl:Class ;
+    rdfs:label ""A written research work or document presented or studied in the hospital."" .
+
+:presentsArticle rdf:type owl:ObjectProperty ;
+    rdfs:domain :Seminar ;
+    rdfs:range :Article ;
+    rdfs:label ""Relates a seminar to the articles that were presented during the event."" .","@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Event rdf:type owl:Class ;
+    rdfs:label ""A generic class representing an occurrence in the hospital."" .
+
+:Seminar rdf:type owl:Class ;
+    rdfs:subClassOf :Event ;
+    rdfs:label ""A meeting for discussion or training, often involving the presentation of articles."" .
+
+:Hospital rdf:type owl:Class ;
+    rdfs:label ""A medical institution where healthcare and related events occur."" .
+
+:heldAt rdf:type owl:ObjectProperty ;
+    rdfs:domain :Seminar ;
+    rdfs:range :Hospital ;
+    rdfs:label ""The hospital location where the seminar was held."" .
+
+:SeminarLocationRestriction rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :heldAt ;
+        owl:someValuesFrom :Hospital
+    ] ;
+    rdfs:subClassOf :Seminar ;
+    rdfs:label ""A seminar that is associated with a specific hospital location."" .
+
+:hasName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Hospital ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The name of the hospital."" .
+
+:hasDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Event ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The specific date on which an event took place."" .
+
+:Article rdf:type owl:Class ;
+    rdfs:label ""A written research work or document presented or studied in the hospital."" .
+
+:presentsArticle rdf:type owl:ObjectProperty ;
+    rdfs:domain :Seminar ;
+    rdfs:range :Article ;
+    rdfs:label ""Relates a seminar to the articles that were presented during the event."" .",
+HospitalSCQ15,At least one article is always presented at each seminar.,"@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Event rdf:type owl:Class ;
+    rdfs:label ""A generic class representing an occurrence in the hospital."" .
+
+:Seminar rdf:type owl:Class ;
+    rdfs:subClassOf :Event ;
+    rdfs:label ""A meeting for discussion or training, often involving the presentation of articles."" .
+
+:Article rdf:type owl:Class ;
+    rdfs:label ""A written research work or document presented or studied in the hospital."" .
+
+:presentsArticle rdf:type owl:ObjectProperty ;
+    rdfs:domain :Seminar ;
+    rdfs:range :Article ;
+    rdfs:label ""Relates a seminar to the articles that were presented during the event."" .
+
+:SeminarWithArticlePresentation rdf:type owl:Class ;
+    rdfs:subClassOf :Seminar ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :presentsArticle ;
+        owl:someValuesFrom :Article
+    ] ;
+    rdfs:label ""A seminar that is defined by the presentation of at least one article."" .
+
+:MandatoryArticlePresentation rdf:type owl:Class ;
+    rdfs:subClassOf :Seminar ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :presentsArticle ;
+        owl:minQualifiedCardinality ""1""^^xsd:nonNegativeInteger ;
+        owl:onClass :Article
+    ] ;
+    rdfs:label ""A class representing the constraint that every seminar must have at least one article presented."" .
+
+:Hospital rdf:type owl:Class ;
+    rdfs:label ""A medical institution where healthcare and related events occur."" .
+
+:heldAt rdf:type owl:ObjectProperty ;
+    rdfs:domain :Seminar ;
+    rdfs:range :Hospital ;
+    rdfs:label ""The hospital location where the seminar was held."" .
+
+:hasName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Hospital ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The name of the hospital."" .
+
+:hasDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Event ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The specific date on which an event took place."" .","@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Event rdf:type owl:Class ;
+    rdfs:label ""A generic class representing an occurrence in the hospital."" .
+
+:Seminar rdf:type owl:Class ;
+    rdfs:subClassOf :Event ;
+    rdfs:label ""A meeting for discussion or training, often involving the presentation of articles."" .
+
+:Article rdf:type owl:Class ;
+    rdfs:label ""A written research work or document presented or studied in the hospital."" .
+
+:presentsArticle rdf:type owl:ObjectProperty ;
+    rdfs:domain :Seminar ;
+    rdfs:range :Article ;
+    rdfs:label ""Relates a seminar to the articles that were presented during the event."" .
+
+:SeminarWithArticlePresentation rdf:type owl:Class ;
+    rdfs:subClassOf :Seminar ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :presentsArticle ;
+        owl:someValuesFrom :Article
+    ] ;
+    rdfs:label ""A seminar that is defined by the presentation of at least one article."" .
+
+:MandatoryArticlePresentation rdf:type owl:Class ;
+    rdfs:subClassOf :Seminar ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :presentsArticle ;
+        owl:minQualifiedCardinality ""1""^^xsd:nonNegativeInteger ;
+        owl:onClass :Article
+    ] ;
+    rdfs:label ""A class representing the constraint that every seminar must have at least one article presented."" .
+
+:Hospital rdf:type owl:Class ;
+    rdfs:label ""A medical institution where healthcare and related events occur."" .
+
+:heldAt rdf:type owl:ObjectProperty ;
+    rdfs:domain :Seminar ;
+    rdfs:range :Hospital ;
+    rdfs:label ""The hospital location where the seminar was held."" .
+
+:hasName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Hospital ;
+    rdfs:range xsd:string ;
+    rdfs:label ""The name of the hospital."" .
+
+:hasDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Event ;
+    rdfs:range xsd:date ;
+    rdfs:label ""The specific date on which an event took place."" .",

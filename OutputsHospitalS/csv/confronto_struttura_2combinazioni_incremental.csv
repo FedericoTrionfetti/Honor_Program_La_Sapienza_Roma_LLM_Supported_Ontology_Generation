@@ -1,0 +1,7 @@
+Combinazione,Categoria,Totale,Superflui,Tasso Superflui
+Incremental × Memoryless,Classi,22,0,0.0%
+Incremental × Memoryless,ObjectProperty,23,0,0.0%
+Incremental × Memoryless,DataProperty,15,1,6.7%
+Incremental × Ontogenia,Classi,6,2,33.3%
+Incremental × Ontogenia,ObjectProperty,2,0,0.0%
+Incremental × Ontogenia,DataProperty,2,0,0.0%

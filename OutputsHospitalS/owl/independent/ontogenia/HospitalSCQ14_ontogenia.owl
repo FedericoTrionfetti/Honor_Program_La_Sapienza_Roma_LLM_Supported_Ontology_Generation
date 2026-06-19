@@ -1,0 +1,44 @@
+@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Seminar rdf:type owl:Class ;
+    rdfs:label "A meeting or event where articles are presented and discussed." .
+
+:Hospital rdf:type owl:Class ;
+    rdfs:label "A healthcare institution providing medical care." .
+
+:Location rdf:type owl:Class ;
+    rdfs:label "A physical place or facility." .
+
+:OspedaleRiunitoDelleTreValli rdfs:subClassOf :Hospital ;
+    rdfs:label "The specific hospital mentioned in the scenario." .
+
+:tookPlaceAt rdf:type owl:ObjectProperty ;
+    rdfs:label "Relates an event to the location where it occurred." ;
+    rdfs:domain :Seminar ;
+    rdfs:range :Location .
+
+:heldInHospital rdf:type owl:ObjectProperty ;
+    rdfs:subPropertyOf :tookPlaceAt ;
+    rdfs:label "Relates a seminar specifically to the hospital where it was held." ;
+    rdfs:domain :Seminar ;
+    rdfs:range :Hospital .
+
+:SeminarAtHospital rdf:type owl:Class ;
+    rdfs:subClassOf :Seminar ;
+    rdfs:label "A seminar that is restricted to taking place at a hospital." ;
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :heldInHospital ;
+        owl:someValuesFrom :Hospital
+    ] .
+
+:hasSeminarLocation rdf:type owl:DatatypeProperty ;
+    rdfs:label "The name or identifier of the location where the seminar took place." ;
+    rdfs:domain :Seminar ;
+    rdfs:range xsd:string .

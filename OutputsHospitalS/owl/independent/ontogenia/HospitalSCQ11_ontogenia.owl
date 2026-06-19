@@ -1,0 +1,54 @@
+@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:PublicationMedium rdf:type owl:Class ;
+    rdfs:label "Publication Medium" ;
+    rdfs:comment "A physical or digital format in which an article collection is published." .
+
+:Book rdf:type owl:Class ;
+    rdfs:subClassOf :PublicationMedium ;
+    rdfs:label "Book" ;
+    rdfs:comment "A printed publication." .
+
+:CD rdf:type owl:Class ;
+    rdfs:subClassOf :PublicationMedium ;
+    rdfs:label "CD" ;
+    rdfs:comment "An electronic publication medium." .
+
+:ArticleCollection rdf:type owl:Class ;
+    rdfs:label "Article Collection" ;
+    rdfs:comment "A collection of research articles." .
+
+:hasPublicationDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :PublicationMedium ;
+    rdfs:range xsd:gYear ;
+    rdfs:label "has publication date" ;
+    rdfs:comment "The year in which a publication medium was published." .
+
+:isPublishedAs rdf:type owl:ObjectProperty ;
+    rdfs:domain :ArticleCollection ;
+    rdfs:range :PublicationMedium ;
+    rdfs:label "is published as" ;
+    rdfs:comment "Relates an article collection to its physical or electronic medium." .
+
+:PublicationMedium owl:disjointWith :ArticleCollection .
+
+:BookWithDate rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasPublicationDate ;
+        owl:someValuesFrom xsd:gYear
+    ] ;
+    rdfs:subClassOf :PublicationMedium .
+
+:ArticleCollectionWithMedium rdf:type owl:Class ;
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :isPublishedAs ;
+        owl:allValuesFrom :PublicationMedium
+    ] .

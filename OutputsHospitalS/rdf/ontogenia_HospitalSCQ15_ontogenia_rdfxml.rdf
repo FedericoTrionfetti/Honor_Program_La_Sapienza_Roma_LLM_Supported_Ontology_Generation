@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:nodeID="na18e8cf5acfc491a997eed28df22b14bb2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.hospital-ontology.org/schema#presentsArticle"/>
+    <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+    <owl:onClass rdf:resource="http://www.hospital-ontology.org/schema#Article"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Seminar">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>A meeting or event where research articles are presented.</rdfs:label>
+    <rdfs:subClassOf rdf:nodeID="na18e8cf5acfc491a997eed28df22b14bb2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#presentsArticle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>Relates a seminar to the articles presented within it.</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#Seminar"/>
+    <rdfs:range rdf:resource="http://www.hospital-ontology.org/schema#Article"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#SeminarWithPresentation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>A seminar that has at least one article presented.</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="na18e8cf5acfc491a997eed28df22b14bb1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="na18e8cf5acfc491a997eed28df22b14bb1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.hospital-ontology.org/schema#presentsArticle"/>
+    <owl:someValuesFrom rdf:resource="http://www.hospital-ontology.org/schema#Article"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Article">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>A research document or publication.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+  </rdf:Description>
+</rdf:RDF>

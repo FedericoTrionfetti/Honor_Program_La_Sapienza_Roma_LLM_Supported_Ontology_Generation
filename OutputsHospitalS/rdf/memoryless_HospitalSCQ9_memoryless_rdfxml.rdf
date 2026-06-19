@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://www.example.org/test#isContainedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.example.org/test#Cl_PublicationContent"/>
+    <rdfs:range rdf:resource="http://www.example.org/test#Cl_Publication"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#hasPageCount">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.example.org/test#Cl_Publication"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#Cl_CD">
+    <rdfs:subClassOf rdf:resource="http://www.example.org/test#Cl_Publication"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#containsArticle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.example.org/test#Cl_PublicationContent"/>
+    <rdfs:range rdf:resource="http://www.example.org/test#Cl_Article"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#hasTitle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.example.org/test#Cl_Article"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#Cl_Book">
+    <rdfs:subClassOf rdf:resource="http://www.example.org/test#Cl_Publication"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#Cl_Article">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#Cl_PublicationContent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#Cl_Publication">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+</rdf:RDF>

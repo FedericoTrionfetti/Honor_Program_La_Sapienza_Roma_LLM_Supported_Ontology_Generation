@@ -1,0 +1,61 @@
+CQ,Testo,Modalità,Esito,Strict,Relaxed
+CQ01,What medical degrees does a certain person have?,Independent×Memoryless,❌,0,0
+CQ02,During what time period did a certain person study?,Independent×Memoryless,✅,1,1
+CQ03,When was a certain person first employed at a hospital?,Independent×Memoryless,❌,0,0
+CQ04,In what city is a certain hospital located?,Independent×Memoryless,⚠️,0,1
+CQ05,In what country is a certain city located?,Independent×Memoryless,✅,1,1
+CQ06,Who are the members of a certain union at a certain hospital?,Independent×Memoryless,⚠️,0,1
+CQ07,What role does a certain person have within a certain union?,Independent×Memoryless,⚠️,0,1
+CQ08,What is the evaluation statement given by a certain person?,Independent×Memoryless,✅,1,1
+CQ09,What articles is a specific book or CD composed of?,Independent×Memoryless,✅,1,1
+CQ10,How many pages does a particular book contain?,Independent×Memoryless,✅,1,1
+CQ11,When was a certain book or CD published?,Independent×Memoryless,⚠️,0,1
+CQ12,When did a certain seminar take place?,Independent×Memoryless,❌,0,0
+CQ13,What articles were presented in a certain seminar?,Independent×Memoryless,⚠️,0,1
+CQ14,Where did a certain seminar take place?,Independent×Memoryless,⚠️,0,1
+CQ15,At least one article is always presented at each seminar.,Independent×Memoryless,✅,1,1
+CQ01,What medical degrees does a certain person have?,Independent×Ontogenia,❌,0,0
+CQ02,During what time period did a certain person study?,Independent×Ontogenia,✅,1,1
+CQ03,When was a certain person first employed at a hospital?,Independent×Ontogenia,⚠️,0,1
+CQ04,In what city is a certain hospital located?,Independent×Ontogenia,⚠️,0,1
+CQ05,In what country is a certain city located?,Independent×Ontogenia,❌,0,0
+CQ06,Who are the members of a certain union at a certain hospital?,Independent×Ontogenia,✅,1,1
+CQ07,What role does a certain person have within a certain union?,Independent×Ontogenia,⚠️,0,1
+CQ08,What is the evaluation statement given by a certain person?,Independent×Ontogenia,✅,1,1
+CQ09,What articles is a specific book or CD composed of?,Independent×Ontogenia,⚠️,0,1
+CQ10,How many pages does a particular book contain?,Independent×Ontogenia,✅,1,1
+CQ11,When was a certain book or CD published?,Independent×Ontogenia,✅,1,1
+CQ12,When did a certain seminar take place?,Independent×Ontogenia,⚠️,0,1
+CQ13,What articles were presented in a certain seminar?,Independent×Ontogenia,❌,0,0
+CQ14,Where did a certain seminar take place?,Independent×Ontogenia,⚠️,0,1
+CQ15,At least one article is always presented at each seminar.,Independent×Ontogenia,✅,1,1
+CQ01,What medical degrees does a certain person have?,Incremental×Memoryless,✅,1,1
+CQ02,During what time period did a certain person study?,Incremental×Memoryless,✅,1,1
+CQ03,When was a certain person first employed at a hospital?,Incremental×Memoryless,✅,1,1
+CQ04,In what city is a certain hospital located?,Incremental×Memoryless,✅,1,1
+CQ05,In what country is a certain city located?,Incremental×Memoryless,✅,1,1
+CQ06,Who are the members of a certain union at a certain hospital?,Incremental×Memoryless,✅,1,1
+CQ07,What role does a certain person have within a certain union?,Incremental×Memoryless,✅,1,1
+CQ08,What is the evaluation statement given by a certain person?,Incremental×Memoryless,✅,1,1
+CQ09,What articles is a specific book or CD composed of?,Incremental×Memoryless,✅,1,1
+CQ10,How many pages does a particular book contain?,Incremental×Memoryless,✅,1,1
+CQ11,When was a certain book or CD published?,Incremental×Memoryless,✅,1,1
+CQ12,When did a certain seminar take place?,Incremental×Memoryless,✅,1,1
+CQ13,What articles were presented in a certain seminar?,Incremental×Memoryless,✅,1,1
+CQ14,Where did a certain seminar take place?,Incremental×Memoryless,✅,1,1
+CQ15,At least one article is always presented at each seminar.,Incremental×Memoryless,✅,1,1
+CQ01,What medical degrees does a certain person have?,Incremental×Ontogenia,✅,1,1
+CQ02,During what time period did a certain person study?,Incremental×Ontogenia,⚠️,0,1
+CQ03,When was a certain person first employed at a hospital?,Incremental×Ontogenia,❌,0,0
+CQ04,In what city is a certain hospital located?,Incremental×Ontogenia,⚠️,0,1
+CQ05,In what country is a certain city located?,Incremental×Ontogenia,✅,1,1
+CQ06,Who are the members of a certain union at a certain hospital?,Incremental×Ontogenia,✅,1,1
+CQ07,What role does a certain person have within a certain union?,Incremental×Ontogenia,⚠️,0,1
+CQ08,What is the evaluation statement given by a certain person?,Incremental×Ontogenia,❌,0,0
+CQ09,What articles is a specific book or CD composed of?,Incremental×Ontogenia,✅,1,1
+CQ10,How many pages does a particular book contain?,Incremental×Ontogenia,⚠️,0,1
+CQ11,When was a certain book or CD published?,Incremental×Ontogenia,✅,1,1
+CQ12,When did a certain seminar take place?,Incremental×Ontogenia,⚠️,0,1
+CQ13,What articles were presented in a certain seminar?,Incremental×Ontogenia,❌,0,0
+CQ14,Where did a certain seminar take place?,Incremental×Ontogenia,❌,0,0
+CQ15,At least one article is always presented at each seminar.,Incremental×Ontogenia,✅,1,1

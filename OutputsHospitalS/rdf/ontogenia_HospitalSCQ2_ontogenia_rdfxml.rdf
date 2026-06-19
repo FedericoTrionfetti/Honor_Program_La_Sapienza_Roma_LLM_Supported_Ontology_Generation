@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:nodeID="ncef5ece7ed924ada8ab299d45f713a8fb1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.hospital-ontology.org/schema#hasStartDate"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="ncef5ece7ed924ada8ab299d45f713a8fb2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.hospital-ontology.org/schema#hasEndDate"/>
+    <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Person">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>A human being involved in the hospital setting.</rdfs:label>
+    <rdfs:subClassOf rdf:nodeID="ncef5ece7ed924ada8ab299d45f713a8fb3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#leadsToDegree">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#StudyPeriod"/>
+    <rdfs:range rdf:resource="http://www.hospital-ontology.org/schema#Degree"/>
+    <rdfs:label>Links a study period to the degree being pursued.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#hasEndDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#StudyPeriod"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:label>The end date of the study period.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="ncef5ece7ed924ada8ab299d45f713a8fb3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.hospital-ontology.org/schema#hasStudyPeriod"/>
+    <owl:allValuesFrom rdf:resource="http://www.hospital-ontology.org/schema#StudyPeriod"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#hasStudyPeriod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#Person"/>
+    <rdfs:range rdf:resource="http://www.hospital-ontology.org/schema#StudyPeriod"/>
+    <rdfs:label>Links a person to their period of study.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#hasStartDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#StudyPeriod"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:label>The start date of the study period.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#StudyPeriod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>A temporal interval during which a person pursues a degree.</rdfs:label>
+    <rdfs:subClassOf rdf:nodeID="ncef5ece7ed924ada8ab299d45f713a8fb1"/>
+    <rdfs:subClassOf rdf:nodeID="ncef5ece7ed924ada8ab299d45f713a8fb2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Degree">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>An academic qualification or professional certification.</rdfs:label>
+  </rdf:Description>
+</rdf:RDF>

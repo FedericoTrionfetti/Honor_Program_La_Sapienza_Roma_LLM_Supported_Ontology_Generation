@@ -1,0 +1,36 @@
+@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Publication rdf:type owl:Class ;
+    rdfs:label "Publication" ;
+    rdfs:comment "A generic class representing any published work." .
+
+:Book rdf:type owl:Class ;
+    rdfs:subClassOf :Publication ;
+    rdfs:label "Book" ;
+    rdfs:comment "A physical or electronic publication, specifically a book." .
+
+:hasPageCount rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Book ;
+    rdfs:range xsd:integer ;
+    rdfs:label "has page count" ;
+    rdfs:comment "Specifies the total number of pages contained in a book." .
+
+:BookWithPageCount rdf:type owl:Class ;
+    owl:equivalentClass [
+        rdf:type owl:Restriction ;
+        owl:onProperty :hasPageCount ;
+        owl:someValuesFrom xsd:integer
+    ] ;
+    rdfs:subClassOf :Book ;
+    rdfs:label "Book with page count" ;
+    rdfs:comment "A book that has a defined number of pages." .
+
+:Book_NursePracticesCancerCare rdf:type :Book ;
+    :hasPageCount 346 ;
+    rdfs:label "Nurse practices in cancer patient care – longitudinal studies at Italian hospitals" .

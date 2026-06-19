@@ -1,0 +1,40 @@
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Person rdf:type owl:Class .
+:Cl_Degree rdf:type owl:Class .
+:Cl_DegreeAttainment rdf:type owl:Class .
+
+# Object Properties
+:hasDegreeAttainment rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Person ;
+    rdfs:range :Cl_DegreeAttainment .
+
+:attainedDegree rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_DegreeAttainment ;
+    rdfs:range :Cl_Degree .
+
+# Data Properties
+:degreeName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Degree ;
+    rdfs:range xsd:string .
+
+:attainmentDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_DegreeAttainment ;
+    rdfs:range xsd:date .
+
+# Example Instance Data
+:PasqualeDiGennaro rdf:type :Cl_Person .
+
+:Degree_CertifiedNurse rdf:type :Cl_Degree ;
+    :degreeName "Certified Nurse" .
+
+:Attainment_001 rdf:type :Cl_DegreeAttainment ;
+    :attainedDegree :Degree_CertifiedNurse ;
+    :attainmentDate "2001-05-01"^^xsd:date .
+
+:PasqualeDiGennaro :hasDegreeAttainment :Attainment_001 .

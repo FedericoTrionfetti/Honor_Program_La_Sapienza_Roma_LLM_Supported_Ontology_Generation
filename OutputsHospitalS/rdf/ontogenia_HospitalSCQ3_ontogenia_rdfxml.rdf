@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns="http://www.hospital-ontology.org/schema#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#startDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#Employment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:label>The date on which the employment started.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Person">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>A human being involved in the hospital setting.</rdfs:label>
+    <rdfs:subClassOf rdf:nodeID="n993d172a4a3745a4b6399ce69e3d924eb1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n993d172a4a3745a4b6399ce69e3d924eb3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.hospital-ontology.org/schema#startDate"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#PasqualeDiGennaro">
+    <rdf:type rdf:resource="http://www.hospital-ontology.org/schema#Person"/>
+    <hasEmployment rdf:resource="http://www.hospital-ontology.org/schema#Employment_Pasquale_Ospedale"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n993d172a4a3745a4b6399ce69e3d924eb1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.hospital-ontology.org/schema#hasEmployment"/>
+    <owl:someValuesFrom rdf:resource="http://www.hospital-ontology.org/schema#Employment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#hasEmployment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#Person"/>
+    <rdfs:range rdf:resource="http://www.hospital-ontology.org/schema#Employment"/>
+    <rdfs:label>Links a person to their employment record.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#OspedaleRiunitoTreValli">
+    <rdf:type rdf:resource="http://www.hospital-ontology.org/schema#Hospital"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Employment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>An event representing the start of a working relationship between a person and a hospital.</rdfs:label>
+    <rdfs:subClassOf rdf:nodeID="n993d172a4a3745a4b6399ce69e3d924eb2"/>
+    <rdfs:subClassOf rdf:nodeID="n993d172a4a3745a4b6399ce69e3d924eb3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n993d172a4a3745a4b6399ce69e3d924eb2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.hospital-ontology.org/schema#employedAt"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Employment_Pasquale_Ospedale">
+    <rdf:type rdf:resource="http://www.hospital-ontology.org/schema#Employment"/>
+    <employedAt rdf:resource="http://www.hospital-ontology.org/schema#OspedaleRiunitoTreValli"/>
+    <startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2001-09-21</startDate>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Hospital">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>A healthcare institution.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#employedAt">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#Employment"/>
+    <rdfs:range rdf:resource="http://www.hospital-ontology.org/schema#Hospital"/>
+    <rdfs:label>Links an employment event to the hospital where it occurred.</rdfs:label>
+  </rdf:Description>
+</rdf:RDF>

@@ -1,0 +1,59 @@
+@prefix : <http://www.hospital-ontology.org/ontologies/union#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/ontologies/union#> rdf:type owl:Ontology .
+
+:Person rdf:type owl:Class ;
+    rdfs:label "A human being involved in the hospital setting." .
+
+:Employee rdf:type owl:Class ;
+    rdfs:subClassOf :Person ;
+    rdfs:label "A person employed by a hospital." .
+
+:Union rdf:type owl:Class ;
+    rdfs:label "An organization representing the interests of employees." .
+
+:Membership rdf:type owl:Class ;
+    rdfs:label "An n-ary relation representing the membership of a person in a union at a specific time." .
+
+:hasMember rdf:type owl:ObjectProperty ;
+    rdfs:domain :Membership ;
+    rdfs:range :Employee ;
+    rdfs:label "Links the membership relation to the employee." .
+
+:isMembershipOf rdf:type owl:ObjectProperty ;
+    rdfs:domain :Membership ;
+    rdfs:range :Union ;
+    rdfs:label "Links the membership relation to the union." .
+
+:hasStartDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Membership ;
+    rdfs:range xsd:date ;
+    rdfs:label "The date when the membership started." .
+
+:hasEndDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Membership ;
+    rdfs:range xsd:date ;
+    rdfs:label "The date when the membership ended (if applicable)." .
+
+:Membership rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :hasMember ;
+    owl:someValuesFrom :Employee
+], [
+    rdf:type owl:Restriction ;
+    owl:onProperty :isMembershipOf ;
+    owl:someValuesFrom :Union
+] .
+
+:UnionRepresentative rdf:type owl:Class ;
+    rdfs:subClassOf :Employee ;
+    rdfs:label "An employee who acts as a representative for a union." .
+
+:representsUnion rdf:type owl:ObjectProperty ;
+    rdfs:domain :UnionRepresentative ;
+    rdfs:range :Union ;
+    rdfs:label "The union represented by the representative." .

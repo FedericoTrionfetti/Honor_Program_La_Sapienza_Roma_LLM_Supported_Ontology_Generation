@@ -1,0 +1,33 @@
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Publication rdf:type owl:Class .
+:Cl_Book rdfs:subClassOf :Cl_Publication .
+:Cl_CD rdfs:subClassOf :Cl_Publication .
+:Cl_Article rdf:type owl:Class .
+:Cl_PublicationContent rdf:type owl:Class . # Pivot class for reification
+
+# Data Properties
+:hasTitle rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Article ;
+    rdfs:range xsd:string .
+
+:hasPageCount rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Publication ;
+    rdfs:range xsd:integer .
+
+# Object Properties
+:containsArticle rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_PublicationContent ;
+    rdfs:range :Cl_Article .
+
+:isContainedIn rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_PublicationContent ;
+    rdfs:range :Cl_Publication .
+
+# Reification structure:
+# Publication -> Cl_PublicationContent -> Article

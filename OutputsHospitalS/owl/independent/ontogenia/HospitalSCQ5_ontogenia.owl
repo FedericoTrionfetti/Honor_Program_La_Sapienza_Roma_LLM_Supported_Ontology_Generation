@@ -1,0 +1,48 @@
+@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:City rdf:type owl:Class ;
+    rdfs:label "City" ;
+    rdfs:comment "A human settlement of significant size." .
+
+:Country rdf:type owl:Class ;
+    rdfs:label "Country" ;
+    rdfs:comment "A sovereign state or nation." .
+
+:Location rdf:type owl:Class ;
+    rdfs:label "Location" ;
+    rdfs:comment "A geographical entity." .
+
+:City rdfs:subClassOf :Location .
+:Country rdfs:subClassOf :Location .
+
+:isLocatedIn rdf:type owl:ObjectProperty ;
+    rdfs:label "is located in" ;
+    rdfs:comment "Relates a city to the country where it is situated." ;
+    rdfs:domain :City ;
+    rdfs:range :Country .
+
+:hasCity rdf:type owl:ObjectProperty ;
+    rdfs:label "has city" ;
+    rdfs:comment "Inverse property relating a country to its cities." ;
+    owl:inverseOf :isLocatedIn ;
+    rdfs:domain :Country ;
+    rdfs:range :City .
+
+:City rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :isLocatedIn ;
+    owl:someValuesFrom :Country
+] .
+
+:NoceraInferiore rdf:type :City ;
+    rdfs:label "Nocera Inferiore" ;
+    :isLocatedIn :Italy .
+
+:Italy rdf:type :Country ;
+    rdfs:label "Italy" .

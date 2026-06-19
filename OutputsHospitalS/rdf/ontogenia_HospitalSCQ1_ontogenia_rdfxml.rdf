@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#MedicalDoctorDegree">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.hospital-ontology.org/schema#MedicalDegree"/>
+    <rdfs:label>A degree in medicine.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#MedicalDegree">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.hospital-ontology.org/schema#Degree"/>
+    <rdfs:label>A degree specifically related to medical or nursing practice.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Person">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>A human being involved in the hospital setting.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#hasDegree">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#Person"/>
+    <rdfs:range rdf:resource="http://www.hospital-ontology.org/schema#Degree"/>
+    <rdfs:label>Links a person to a degree they have obtained.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#PersonWithMedicalDegree">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:equivalentClass rdf:nodeID="n8db1e87e5611408497f430158788e29eb1"/>
+    <rdfs:label>A person who possesses at least one medical degree.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Nurse">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.hospital-ontology.org/schema#MedicalProfessional"/>
+    <rdfs:label>A medical professional specialized in nursing.</rdfs:label>
+    <owl:disjointWith rdf:resource="http://www.hospital-ontology.org/schema#Doctor"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#hasMedicalDegree">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.hospital-ontology.org/schema#hasDegree"/>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#MedicalProfessional"/>
+    <rdfs:range rdf:resource="http://www.hospital-ontology.org/schema#MedicalDegree"/>
+    <rdfs:label>Links a medical professional to their medical degrees.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#degreeName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#Degree"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label>The name or title of the degree.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#MedicalProfessional">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.hospital-ontology.org/schema#Person"/>
+    <rdfs:label>A person who works in a medical capacity.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#NursingDegree">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.hospital-ontology.org/schema#MedicalDegree"/>
+    <rdfs:label>A degree in nursing.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Doctor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.hospital-ontology.org/schema#MedicalProfessional"/>
+    <rdfs:label>A medical professional specialized in medicine.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#degreeDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#Degree"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    <rdfs:label>The date the degree was obtained.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Degree">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>An academic or professional qualification.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n8db1e87e5611408497f430158788e29eb1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.hospital-ontology.org/schema#hasMedicalDegree"/>
+    <owl:someValuesFrom rdf:resource="http://www.hospital-ontology.org/schema#MedicalDegree"/>
+  </rdf:Description>
+</rdf:RDF>

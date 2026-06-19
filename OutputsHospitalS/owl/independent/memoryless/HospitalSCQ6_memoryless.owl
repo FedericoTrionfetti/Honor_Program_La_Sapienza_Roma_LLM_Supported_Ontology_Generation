@@ -1,0 +1,28 @@
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Person rdf:type owl:Class .
+:Cl_Union rdf:type owl:Class .
+:Cl_UnionMembership rdf:type owl:Class .
+
+# Object Properties
+:hasMembership rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Person ;
+    rdfs:range :Cl_UnionMembership .
+
+:membershipOfUnion rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_UnionMembership ;
+    rdfs:range :Cl_Union .
+
+# Data Properties
+:startDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_UnionMembership ;
+    rdfs:range xsd:date .
+
+:endDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_UnionMembership ;
+    rdfs:range xsd:date .

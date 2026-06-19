@@ -1,0 +1,52 @@
+@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+:Person rdf:type owl:Class ;
+    rdfs:label "A human being involved in the hospital setting." .
+
+:Degree rdf:type owl:Class ;
+    rdfs:label "An academic qualification or professional certification." .
+
+:StudyPeriod rdf:type owl:Class ;
+    rdfs:label "A temporal interval during which a person pursues a degree." .
+
+:hasStudyPeriod rdf:type owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :StudyPeriod ;
+    rdfs:label "Links a person to their period of study." .
+
+:leadsToDegree rdf:type owl:ObjectProperty ;
+    rdfs:domain :StudyPeriod ;
+    rdfs:range :Degree ;
+    rdfs:label "Links a study period to the degree being pursued." .
+
+:hasStartDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :StudyPeriod ;
+    rdfs:range xsd:date ;
+    rdfs:label "The start date of the study period." .
+
+:hasEndDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :StudyPeriod ;
+    rdfs:range xsd:date ;
+    rdfs:label "The end date of the study period." .
+
+:StudyPeriod rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :hasStartDate ;
+    owl:someValuesFrom xsd:date
+] , [
+    rdf:type owl:Restriction ;
+    owl:onProperty :hasEndDate ;
+    owl:someValuesFrom xsd:date
+] .
+
+:Person rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :hasStudyPeriod ;
+    owl:allValuesFrom :StudyPeriod
+] .

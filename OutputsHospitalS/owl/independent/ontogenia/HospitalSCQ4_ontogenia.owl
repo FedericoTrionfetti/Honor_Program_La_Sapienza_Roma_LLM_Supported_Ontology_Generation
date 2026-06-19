@@ -1,0 +1,38 @@
+@prefix : <http://www.hospital-ontology.org/ontologies/hospital#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/ontologies/hospital#> rdf:type owl:Ontology .
+
+:Hospital rdf:type owl:Class ;
+    rdfs:label "A medical institution providing patient care." .
+
+:City rdf:type owl:Class ;
+    rdfs:label "A large human settlement." .
+
+:locatedIn rdf:type owl:ObjectProperty ;
+    rdfs:label "Relates an entity to the city where it is located." ;
+    rdfs:domain :Hospital ;
+    rdfs:range :City .
+
+:hasCityName rdf:type owl:DatatypeProperty ;
+    rdfs:label "The name of the city." ;
+    rdfs:domain :City ;
+    rdfs:range xsd:string .
+
+:HospitalInCity rdf:type owl:Class ;
+    rdfs:subClassOf :Hospital ;
+    rdfs:subClassOf [
+        rdf:type owl:Restriction ;
+        owl:onProperty :locatedIn ;
+        owl:someValuesFrom :City
+    ] ;
+    rdfs:label "A hospital that is located in a specific city." .
+
+:OspedaleRiunitoDelleTreValli rdf:type owl:NamedIndividual , :Hospital ;
+    :locatedIn :NoceraInferiore .
+
+:NoceraInferiore rdf:type owl:NamedIndividual , :City ;
+    :hasCityName "Nocera Inferiore" .

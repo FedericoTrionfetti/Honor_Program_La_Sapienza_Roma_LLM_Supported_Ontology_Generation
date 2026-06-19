@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns="http://www.hospital-ontology.org/ontologies/hospital#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/ontologies/hospital#HospitalInCity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.hospital-ontology.org/ontologies/hospital#Hospital"/>
+    <rdfs:subClassOf rdf:nodeID="n701cd44082a747f9a3b0b9af28d9b083b1"/>
+    <rdfs:label>A hospital that is located in a specific city.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/ontologies/hospital#City">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>A large human settlement.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/ontologies/hospital#hasCityName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>The name of the city.</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/ontologies/hospital#City"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/ontologies/hospital#locatedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>Relates an entity to the city where it is located.</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/ontologies/hospital#Hospital"/>
+    <rdfs:range rdf:resource="http://www.hospital-ontology.org/ontologies/hospital#City"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/ontologies/hospital#NoceraInferiore">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.hospital-ontology.org/ontologies/hospital#City"/>
+    <hasCityName>Nocera Inferiore</hasCityName>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n701cd44082a747f9a3b0b9af28d9b083b1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.hospital-ontology.org/ontologies/hospital#locatedIn"/>
+    <owl:someValuesFrom rdf:resource="http://www.hospital-ontology.org/ontologies/hospital#City"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/ontologies/hospital#Hospital">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>A medical institution providing patient care.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/ontologies/hospital#">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/ontologies/hospital#OspedaleRiunitoDelleTreValli">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.hospital-ontology.org/ontologies/hospital#Hospital"/>
+    <locatedIn rdf:resource="http://www.hospital-ontology.org/ontologies/hospital#NoceraInferiore"/>
+  </rdf:Description>
+</rdf:RDF>

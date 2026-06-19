@@ -1,0 +1,53 @@
+@prefix : <http://www.hospital-ontology.org/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.hospital-ontology.org/schema#> rdf:type owl:Ontology .
+
+# Classes
+:Seminar rdf:type owl:Class ;
+    rdfs:label "A meeting or event held for discussion of research articles." .
+
+:Article rdf:type owl:Class ;
+    rdfs:label "A research paper or written work presented or published." .
+
+:Event rdf:type owl:Class ;
+    rdfs:label "An occurrence or activity happening at a specific time and place." .
+
+:Seminar rdfs:subClassOf :Event .
+
+# Object Properties
+:presentsArticle rdf:type owl:ObjectProperty ;
+    rdfs:label "Relates a seminar to the articles presented within it." ;
+    rdfs:domain :Seminar ;
+    rdfs:range :Article .
+
+:isPresentedIn rdf:type owl:ObjectProperty ;
+    rdfs:label "Inverse of presentsArticle." ;
+    owl:inverseOf :presentsArticle ;
+    rdfs:domain :Article ;
+    rdfs:range :Seminar .
+
+# Datatype Properties
+:title rdf:type owl:DatatypeProperty ;
+    rdfs:label "The title of the article or seminar." ;
+    rdfs:domain [ rdf:type owl:Class ; owl:unionOf (:Article :Seminar) ] ;
+    rdfs:range xsd:string .
+
+# Restrictions
+:Seminar rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :presentsArticle ;
+    owl:someValuesFrom :Article
+] .
+
+:Article rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :isPresentedIn ;
+    owl:someValuesFrom :Seminar
+] .
+
+# Disjointness
+:Seminar owl:disjointWith :Article .

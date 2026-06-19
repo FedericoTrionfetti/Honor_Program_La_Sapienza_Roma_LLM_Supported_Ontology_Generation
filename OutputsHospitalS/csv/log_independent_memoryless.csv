@@ -1,0 +1,1012 @@
+cq_id,cq_text,rdf_output,raw_output,file_owl,errore
+HospitalSCQ1,What medical degrees does a certain person have?,"@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Person rdf:type owl:Class .
+:Cl_Degree rdf:type owl:Class .
+:Cl_DegreeAttainment rdf:type owl:Class .
+
+# Object Properties
+:hasDegreeAttainment rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Person ;
+    rdfs:range :Cl_DegreeAttainment .
+
+:attainedDegree rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_DegreeAttainment ;
+    rdfs:range :Cl_Degree .
+
+# Data Properties
+:degreeName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Degree ;
+    rdfs:range xsd:string .
+
+:attainmentDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_DegreeAttainment ;
+    rdfs:range xsd:date .
+
+# Example Instance Data
+:PasqualeDiGennaro rdf:type :Cl_Person .
+
+:Degree_CertifiedNurse rdf:type :Cl_Degree ;
+    :degreeName ""Certified Nurse"" .
+
+:Attainment_001 rdf:type :Cl_DegreeAttainment ;
+    :attainedDegree :Degree_CertifiedNurse ;
+    :attainmentDate ""2001-05-01""^^xsd:date .
+
+:PasqualeDiGennaro :hasDegreeAttainment :Attainment_001 .","Is this CQ answerable by the previous RDF? No.
+
+To answer the competency question ""What medical degrees does a certain person have?"", we need to model the relationship between a person and their degrees. Since a person can hold multiple degrees, and a degree might be associated with a date or institution, we will use a pivot class `Cl_DegreeAttainment` to reify the relationship between a `Cl_Person` and a `Cl_Degree`.
+
+**Pivot Class:** `Cl_DegreeAttainment` (connects `Cl_Person` to `Cl_Degree` and stores the date of attainment).
+
+```turtle
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Person rdf:type owl:Class .
+:Cl_Degree rdf:type owl:Class .
+:Cl_DegreeAttainment rdf:type owl:Class .
+
+# Object Properties
+:hasDegreeAttainment rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Person ;
+    rdfs:range :Cl_DegreeAttainment .
+
+:attainedDegree rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_DegreeAttainment ;
+    rdfs:range :Cl_Degree .
+
+# Data Properties
+:degreeName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Degree ;
+    rdfs:range xsd:string .
+
+:attainmentDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_DegreeAttainment ;
+    rdfs:range xsd:date .
+
+# Example Instance Data
+:PasqualeDiGennaro rdf:type :Cl_Person .
+
+:Degree_CertifiedNurse rdf:type :Cl_Degree ;
+    :degreeName ""Certified Nurse"" .
+
+:Attainment_001 rdf:type :Cl_DegreeAttainment ;
+    :attainedDegree :Degree_CertifiedNurse ;
+    :attainmentDate ""2001-05-01""^^xsd:date .
+
+:PasqualeDiGennaro :hasDegreeAttainment :Attainment_001 .
+```",c:\Users\trion\OneDrive\Desktop\HP\Simulazione\OutputsHospitalS\owl\independent\memoryless\HospitalSCQ1_memoryless.owl,
+HospitalSCQ2,During what time period did a certain person study for a specific degree?,"@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Person rdf:type owl:Class .
+:Cl_Degree rdf:type owl:Class .
+:Cl_StudyPeriod rdf:type owl:Class .
+
+# Object Properties
+:hasStudyPeriod rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Person ;
+    rdfs:range :Cl_StudyPeriod .
+
+:refersToDegree rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_StudyPeriod ;
+    rdfs:range :Cl_Degree .
+
+# Data Properties
+:startDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_StudyPeriod ;
+    rdfs:range xsd:date .
+
+:endDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_StudyPeriod ;
+    rdfs:range xsd:date .","Is this CQ answerable by the previous RDF? No.
+
+To answer the competency question ""During what time period did a certain person study for a specific degree?"", we need to model the relationship between a person, a degree, and the time interval of their studies. Since this involves three entities (Person, Degree, TimePeriod), I will use a pivot class named `Cl_StudyPeriod`.
+
+```turtle
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Person rdf:type owl:Class .
+:Cl_Degree rdf:type owl:Class .
+:Cl_StudyPeriod rdf:type owl:Class .
+
+# Object Properties
+:hasStudyPeriod rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Person ;
+    rdfs:range :Cl_StudyPeriod .
+
+:refersToDegree rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_StudyPeriod ;
+    rdfs:range :Cl_Degree .
+
+# Data Properties
+:startDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_StudyPeriod ;
+    rdfs:range xsd:date .
+
+:endDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_StudyPeriod ;
+    rdfs:range xsd:date .
+```",c:\Users\trion\OneDrive\Desktop\HP\Simulazione\OutputsHospitalS\owl\independent\memoryless\HospitalSCQ2_memoryless.owl,
+HospitalSCQ3,When was a certain person first employed at a certain hospital?,"@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Person rdf:type rdfs:Class .
+:Cl_Hospital rdf:type rdfs:Class .
+:Cl_Employment rdf:type rdfs:Class .
+
+# Object Properties
+:hasEmployment rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Person ;
+    rdfs:range :Cl_Employment .
+
+:employedAt rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Employment ;
+    rdfs:range :Cl_Hospital .
+
+# Data Properties
+:startDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Employment ;
+    rdfs:range xsd:date .
+
+# Instances
+:PasqualeDiGennaro rdf:type :Cl_Person .
+:OspedaleRiunitoDelleTreValli rdf:type :Cl_Hospital .
+
+:Employment_001 rdf:type :Cl_Employment ;
+    :employedAt :OspedaleRiunitoDelleTreValli ;
+    :startDate ""2001-09-21""^^xsd:date .
+
+:PasqualeDiGennaro :hasEmployment :Employment_001 .","Is this CQ answerable by the previous RDF? No.
+
+To answer the competency question ""When was a certain person first employed at a certain hospital?"", we need to model the employment relationship. Since this involves three entities (Person, Hospital, and the Date of employment), I will use a reification pivot class named `Cl_Employment`.
+
+```turtle
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Person rdf:type rdfs:Class .
+:Cl_Hospital rdf:type rdfs:Class .
+:Cl_Employment rdf:type rdfs:Class .
+
+# Object Properties
+:hasEmployment rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Person ;
+    rdfs:range :Cl_Employment .
+
+:employedAt rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Employment ;
+    rdfs:range :Cl_Hospital .
+
+# Data Properties
+:startDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Employment ;
+    rdfs:range xsd:date .
+
+# Instances
+:PasqualeDiGennaro rdf:type :Cl_Person .
+:OspedaleRiunitoDelleTreValli rdf:type :Cl_Hospital .
+
+:Employment_001 rdf:type :Cl_Employment ;
+    :employedAt :OspedaleRiunitoDelleTreValli ;
+    :startDate ""2001-09-21""^^xsd:date .
+
+:PasqualeDiGennaro :hasEmployment :Employment_001 .
+```",c:\Users\trion\OneDrive\Desktop\HP\Simulazione\OutputsHospitalS\owl\independent\memoryless\HospitalSCQ3_memoryless.owl,
+HospitalSCQ4,In what city is a certain hospital located?,"@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Hospital rdf:type owl:Class .
+:Cl_City rdf:type owl:Class .
+
+# Data Properties
+:hasName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Hospital ;
+    rdfs:range xsd:string .
+
+# Object Properties
+:isLocatedIn rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Hospital ;
+    rdfs:range :Cl_City .
+
+# Instances (Example based on story)
+:OspedaleRiunito rdf:type :Cl_Hospital ;
+    :hasName ""Ospedale Riunito delle Tre Valli"" ;
+    :isLocatedIn :NoceraInferiore .
+
+:NoceraInferiore rdf:type :Cl_City ;
+    :hasName ""Nocera Inferiore"" .","Is this CQ answerable by the previous RDF? No.
+
+To answer the competency question ""In what city is a certain hospital located?"", we need to define the classes `Cl_Hospital` and `Cl_City`, and a property to link them. Since the location of a hospital is a direct relationship between two entities, no reification pivot class is required for this specific query.
+
+```turtle
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Hospital rdf:type owl:Class .
+:Cl_City rdf:type owl:Class .
+
+# Data Properties
+:hasName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Hospital ;
+    rdfs:range xsd:string .
+
+# Object Properties
+:isLocatedIn rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Hospital ;
+    rdfs:range :Cl_City .
+
+# Instances (Example based on story)
+:OspedaleRiunito rdf:type :Cl_Hospital ;
+    :hasName ""Ospedale Riunito delle Tre Valli"" ;
+    :isLocatedIn :NoceraInferiore .
+
+:NoceraInferiore rdf:type :Cl_City ;
+    :hasName ""Nocera Inferiore"" .
+```",c:\Users\trion\OneDrive\Desktop\HP\Simulazione\OutputsHospitalS\owl\independent\memoryless\HospitalSCQ4_memoryless.owl,
+HospitalSCQ5,In what country is a certain city located?,"@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_City rdf:type owl:Class .
+:Cl_Country rdf:type owl:Class .
+
+# Data Properties
+:hasCityName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_City ;
+    rdfs:range xsd:string .
+
+:hasCountryName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Country ;
+    rdfs:range xsd:string .
+
+# Object Properties
+:isLocatedIn rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_City ;
+    rdfs:range :Cl_Country .
+
+# Instances (Example based on story)
+:NoceraInferiore rdf:type :Cl_City ;
+    :hasCityName ""Nocera Inferiore"" ;
+    :isLocatedIn :Italy .
+
+:Italy rdf:type :Cl_Country ;
+    :hasCountryName ""Italy"" .","Is this CQ answerable by the previous RDF? No.
+
+To answer ""In what country is a certain city located?"", we need to define classes for City and Country, and a property to link them. Since a city is located in a country, we can use a direct object property.
+
+Pivot class: None required for this specific relationship as it is a binary relation between a City and a Country.
+
+```turtle
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_City rdf:type owl:Class .
+:Cl_Country rdf:type owl:Class .
+
+# Data Properties
+:hasCityName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_City ;
+    rdfs:range xsd:string .
+
+:hasCountryName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Country ;
+    rdfs:range xsd:string .
+
+# Object Properties
+:isLocatedIn rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_City ;
+    rdfs:range :Cl_Country .
+
+# Instances (Example based on story)
+:NoceraInferiore rdf:type :Cl_City ;
+    :hasCityName ""Nocera Inferiore"" ;
+    :isLocatedIn :Italy .
+
+:Italy rdf:type :Cl_Country ;
+    :hasCountryName ""Italy"" .
+```",c:\Users\trion\OneDrive\Desktop\HP\Simulazione\OutputsHospitalS\owl\independent\memoryless\HospitalSCQ5_memoryless.owl,
+HospitalSCQ6,Who are the members of a certain union at a certain point in time?,"@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Person rdf:type owl:Class .
+:Cl_Union rdf:type owl:Class .
+:Cl_UnionMembership rdf:type owl:Class .
+
+# Object Properties
+:hasMembership rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Person ;
+    rdfs:range :Cl_UnionMembership .
+
+:membershipOfUnion rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_UnionMembership ;
+    rdfs:range :Cl_Union .
+
+# Data Properties
+:startDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_UnionMembership ;
+    rdfs:range xsd:date .
+
+:endDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_UnionMembership ;
+    rdfs:range xsd:date .","Is this CQ answerable by the previous RDF? No.
+
+To answer the competency question ""Who are the members of a certain union at a certain point in time?"", we need to model the relationship between a person (employee) and a union, qualified by a time interval. Since this involves three entities (Person, Union, Time), we use a pivot class `Cl_UnionMembership`.
+
+### Pivot Class
+`Cl_UnionMembership`: Connects `Cl_Person` to `Cl_Union` and includes data properties for the start and end dates of the membership.
+
+### RDF Code
+```turtle
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Person rdf:type owl:Class .
+:Cl_Union rdf:type owl:Class .
+:Cl_UnionMembership rdf:type owl:Class .
+
+# Object Properties
+:hasMembership rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Person ;
+    rdfs:range :Cl_UnionMembership .
+
+:membershipOfUnion rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_UnionMembership ;
+    rdfs:range :Cl_Union .
+
+# Data Properties
+:startDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_UnionMembership ;
+    rdfs:range xsd:date .
+
+:endDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_UnionMembership ;
+    rdfs:range xsd:date .
+```",c:\Users\trion\OneDrive\Desktop\HP\Simulazione\OutputsHospitalS\owl\independent\memoryless\HospitalSCQ6_memoryless.owl,
+HospitalSCQ7,What role does a certain person have within a certain union group at a certain point in time?,"@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Person rdf:type owl:Class .
+:Cl_UnionGroup rdf:type owl:Class .
+:Cl_Role rdf:type owl:Class .
+:Cl_UnionMembership rdf:type owl:Class . # Pivot class for reification
+
+# Object Properties
+:hasMembership rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Person ;
+    rdfs:range :Cl_UnionMembership .
+
+:membershipOfGroup rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_UnionMembership ;
+    rdfs:range :Cl_UnionGroup .
+
+:hasRole rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_UnionMembership ;
+    rdfs:range :Cl_Role .
+
+# Data Properties
+:startDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_UnionMembership ;
+    rdfs:range xsd:date .
+
+:endDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_UnionMembership ;
+    rdfs:range xsd:date .","Is this CQ answerable by the previous RDF? No.
+
+To answer the CQ ""What role does a certain person have within a certain union group at a certain point in time?"", we need to model the relationship between a person, a union group, and a role, qualified by a time interval. I will use a pivot class `Cl_UnionMembership` to reify this ternary relationship.
+
+```turtle
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Person rdf:type owl:Class .
+:Cl_UnionGroup rdf:type owl:Class .
+:Cl_Role rdf:type owl:Class .
+:Cl_UnionMembership rdf:type owl:Class . # Pivot class for reification
+
+# Object Properties
+:hasMembership rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Person ;
+    rdfs:range :Cl_UnionMembership .
+
+:membershipOfGroup rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_UnionMembership ;
+    rdfs:range :Cl_UnionGroup .
+
+:hasRole rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_UnionMembership ;
+    rdfs:range :Cl_Role .
+
+# Data Properties
+:startDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_UnionMembership ;
+    rdfs:range xsd:date .
+
+:endDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_UnionMembership ;
+    rdfs:range xsd:date .
+```",c:\Users\trion\OneDrive\Desktop\HP\Simulazione\OutputsHospitalS\owl\independent\memoryless\HospitalSCQ7_memoryless.owl,
+HospitalSCQ8,What is the evaluation statement given by a certain doctor for a certain employee?,"@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Doctor rdf:type owl:Class .
+:Cl_Employee rdf:type owl:Class .
+:Cl_Evaluation rdf:type owl:Class .
+
+# Object Properties
+:hasEvaluator rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Evaluation ;
+    rdfs:range :Cl_Doctor .
+
+:hasEvaluatee rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Evaluation ;
+    rdfs:range :Cl_Employee .
+
+# Data Properties
+:hasEvaluationStatement rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Evaluation ;
+    rdfs:range xsd:string .","Is this CQ answerable by the previous RDF? No.
+
+To answer the competency question ""What is the evaluation statement given by a certain doctor for a certain employee?"", we need to model the evaluation process. Since an evaluation involves three entities (the Doctor, the Employee, and the Statement), we will use a pivot class named `Cl_Evaluation`.
+
+### Pivot Class
+`Cl_Evaluation`: Acts as the intermediary connecting a doctor, an employee, and the evaluation content.
+
+### RDF Output
+```turtle
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Doctor rdf:type owl:Class .
+:Cl_Employee rdf:type owl:Class .
+:Cl_Evaluation rdf:type owl:Class .
+
+# Object Properties
+:hasEvaluator rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Evaluation ;
+    rdfs:range :Cl_Doctor .
+
+:hasEvaluatee rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Evaluation ;
+    rdfs:range :Cl_Employee .
+
+# Data Properties
+:hasEvaluationStatement rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Evaluation ;
+    rdfs:range xsd:string .
+```",c:\Users\trion\OneDrive\Desktop\HP\Simulazione\OutputsHospitalS\owl\independent\memoryless\HospitalSCQ8_memoryless.owl,
+HospitalSCQ9,What articles is a specific book or CD composed of?,"@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Publication rdf:type owl:Class .
+:Cl_Book rdfs:subClassOf :Cl_Publication .
+:Cl_CD rdfs:subClassOf :Cl_Publication .
+:Cl_Article rdf:type owl:Class .
+:Cl_PublicationContent rdf:type owl:Class . # Pivot class for reification
+
+# Data Properties
+:hasTitle rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Article ;
+    rdfs:range xsd:string .
+
+:hasPageCount rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Publication ;
+    rdfs:range xsd:integer .
+
+# Object Properties
+:containsArticle rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_PublicationContent ;
+    rdfs:range :Cl_Article .
+
+:isContainedIn rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_PublicationContent ;
+    rdfs:range :Cl_Publication .
+
+# Reification structure:
+# Publication -> Cl_PublicationContent -> Article","Is this CQ answerable by the previous RDF? No.
+
+To answer the competency question ""What articles is a specific book or CD composed of?"", we need to model the relationship between a publication (Book/CD) and the articles it contains. Since a publication can contain multiple articles and an article can potentially appear in multiple publications, we use a pivot class `Cl_PublicationContent` to represent the inclusion relationship.
+
+```turtle
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Publication rdf:type owl:Class .
+:Cl_Book rdfs:subClassOf :Cl_Publication .
+:Cl_CD rdfs:subClassOf :Cl_Publication .
+:Cl_Article rdf:type owl:Class .
+:Cl_PublicationContent rdf:type owl:Class . # Pivot class for reification
+
+# Data Properties
+:hasTitle rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Article ;
+    rdfs:range xsd:string .
+
+:hasPageCount rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Publication ;
+    rdfs:range xsd:integer .
+
+# Object Properties
+:containsArticle rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_PublicationContent ;
+    rdfs:range :Cl_Article .
+
+:isContainedIn rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_PublicationContent ;
+    rdfs:range :Cl_Publication .
+
+# Reification structure:
+# Publication -> Cl_PublicationContent -> Article
+```",c:\Users\trion\OneDrive\Desktop\HP\Simulazione\OutputsHospitalS\owl\independent\memoryless\HospitalSCQ9_memoryless.owl,
+HospitalSCQ10,How many pages does a particular book contain?,"@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Book rdf:type owl:Class .
+
+# Data Properties
+:hasPageCount rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Book ;
+    rdfs:range xsd:integer .
+
+# Example instance from the story
+:Book_NursePracticesCancerCare rdf:type :Cl_Book ;
+    :hasPageCount 346 .","Is this CQ answerable by the previous RDF? No.
+
+To answer the competency question ""How many pages does a particular book contain?"", we need to define a class for books and a data property to store the page count. Since the story specifies that the page count is a property of the book version of the collection, no complex reification is required for this specific attribute, as it is a direct attribute of the book entity.
+
+```turtle
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Book rdf:type owl:Class .
+
+# Data Properties
+:hasPageCount rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Book ;
+    rdfs:range xsd:integer .
+
+# Example instance from the story
+:Book_NursePracticesCancerCare rdf:type :Cl_Book ;
+    :hasPageCount 346 .
+```",c:\Users\trion\OneDrive\Desktop\HP\Simulazione\OutputsHospitalS\owl\independent\memoryless\HospitalSCQ10_memoryless.owl,
+HospitalSCQ11,When was a certain book or CD published?,"@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Pivot class for reification
+:Cl_PublicationEvent a rdfs:Class .
+
+# Classes
+:Cl_PublicationMedium a rdfs:Class .
+:Cl_Book a rdfs:Class ;
+    rdfs:subClassOf :Cl_PublicationMedium .
+:Cl_CD a rdfs:Class ;
+    rdfs:subClassOf :Cl_PublicationMedium .
+:Cl_ArticleCollection a rdfs:Class .
+
+# Object Properties
+:hasPublicationEvent a owl:ObjectProperty ;
+    rdfs:domain :Cl_ArticleCollection ;
+    rdfs:range :Cl_PublicationEvent .
+
+:publishedMedium a owl:ObjectProperty ;
+    rdfs:domain :Cl_PublicationEvent ;
+    rdfs:range :Cl_PublicationMedium .
+
+# Data Properties
+:publicationDate a owl:DatatypeProperty ;
+    rdfs:domain :Cl_PublicationEvent ;
+    rdfs:range xsd:date .
+
+:title a owl:DatatypeProperty ;
+    rdfs:domain :Cl_ArticleCollection ;
+    rdfs:range xsd:string .","Is this CQ answerable by the previous RDF? No.
+
+To answer the competency question ""When was a certain book or CD published?"", we need to model the publication event. Since a publication involves a publication date, a publication medium (book/CD), and the work being published, we will use a pivot class `Cl_PublicationEvent` to link these entities.
+
+```turtle
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Pivot class for reification
+:Cl_PublicationEvent a rdfs:Class .
+
+# Classes
+:Cl_PublicationMedium a rdfs:Class .
+:Cl_Book a rdfs:Class ;
+    rdfs:subClassOf :Cl_PublicationMedium .
+:Cl_CD a rdfs:Class ;
+    rdfs:subClassOf :Cl_PublicationMedium .
+:Cl_ArticleCollection a rdfs:Class .
+
+# Object Properties
+:hasPublicationEvent a owl:ObjectProperty ;
+    rdfs:domain :Cl_ArticleCollection ;
+    rdfs:range :Cl_PublicationEvent .
+
+:publishedMedium a owl:ObjectProperty ;
+    rdfs:domain :Cl_PublicationEvent ;
+    rdfs:range :Cl_PublicationMedium .
+
+# Data Properties
+:publicationDate a owl:DatatypeProperty ;
+    rdfs:domain :Cl_PublicationEvent ;
+    rdfs:range xsd:date .
+
+:title a owl:DatatypeProperty ;
+    rdfs:domain :Cl_ArticleCollection ;
+    rdfs:range xsd:string .
+```",c:\Users\trion\OneDrive\Desktop\HP\Simulazione\OutputsHospitalS\owl\independent\memoryless\HospitalSCQ11_memoryless.owl,
+HospitalSCQ12,When did a certain seminar take place?,"@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_SeminarEvent rdf:type rdfs:Class .
+:Cl_Hospital rdf:type rdfs:Class .
+
+# Object Properties
+:hasLocation rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_SeminarEvent ;
+    rdfs:range :Cl_Hospital .
+
+# Data Properties
+:hasDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_SeminarEvent ;
+    rdfs:range xsd:date .
+
+:hasSeminarName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_SeminarEvent ;
+    rdfs:range xsd:string .
+
+# Instances
+:Seminar_Dec2008 rdf:type :Cl_SeminarEvent ;
+    :hasSeminarName ""Seminar on new articles"" ;
+    :hasDate ""2008-12-01""^^xsd:date ;
+    :hasLocation :Ospedale_Riunito_delle_Tre_Valli .
+
+:Ospedale_Riunito_delle_Tre_Valli rdf:type :Cl_Hospital .","Is this CQ answerable by the previous RDF? No.
+
+To answer the competency question ""When did a certain seminar take place?"", we need to model the seminar event and its temporal property. Since a seminar involves a location (hospital) and a time, we will use a pivot class `Cl_SeminarEvent` to link the seminar to its date and location.
+
+```turtle
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_SeminarEvent rdf:type rdfs:Class .
+:Cl_Hospital rdf:type rdfs:Class .
+
+# Object Properties
+:hasLocation rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_SeminarEvent ;
+    rdfs:range :Cl_Hospital .
+
+# Data Properties
+:hasDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_SeminarEvent ;
+    rdfs:range xsd:date .
+
+:hasSeminarName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_SeminarEvent ;
+    rdfs:range xsd:string .
+
+# Instances
+:Seminar_Dec2008 rdf:type :Cl_SeminarEvent ;
+    :hasSeminarName ""Seminar on new articles"" ;
+    :hasDate ""2008-12-01""^^xsd:date ;
+    :hasLocation :Ospedale_Riunito_delle_Tre_Valli .
+
+:Ospedale_Riunito_delle_Tre_Valli rdf:type :Cl_Hospital .
+```",c:\Users\trion\OneDrive\Desktop\HP\Simulazione\OutputsHospitalS\owl\independent\memoryless\HospitalSCQ12_memoryless.owl,
+HospitalSCQ13,What articles were presented in a certain seminar?,"@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Seminar rdf:type owl:Class .
+:Cl_Article rdf:type owl:Class .
+:Cl_Presentation rdf:type owl:Class .
+
+# Object Properties
+:hasPresentation rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Seminar ;
+    rdfs:range :Cl_Presentation .
+
+:presentedArticle rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Presentation ;
+    rdfs:range :Cl_Article .
+
+:inSeminar rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Presentation ;
+    rdfs:range :Cl_Seminar .
+
+# Data Properties
+:articleTitle rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Article ;
+    rdfs:range xsd:string .
+
+:seminarLocation rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Seminar ;
+    rdfs:range xsd:string .
+
+:seminarDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Seminar ;
+    rdfs:range xsd:date .","Is this CQ answerable by the previous RDF? No.
+
+To answer the competency question ""What articles were presented in a certain seminar?"", we need to model the relationship between a Seminar and an Article. Since a seminar can involve multiple articles, and we may want to track specific details about the presentation (such as the date or the specific seminar event), we will use a pivot class named `Cl_Presentation`.
+
+**Pivot Class:** `Cl_Presentation` (connects `Cl_Seminar` and `Cl_Article`).
+
+```turtle
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Seminar rdf:type owl:Class .
+:Cl_Article rdf:type owl:Class .
+:Cl_Presentation rdf:type owl:Class .
+
+# Object Properties
+:hasPresentation rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Seminar ;
+    rdfs:range :Cl_Presentation .
+
+:presentedArticle rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Presentation ;
+    rdfs:range :Cl_Article .
+
+:inSeminar rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Presentation ;
+    rdfs:range :Cl_Seminar .
+
+# Data Properties
+:articleTitle rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Article ;
+    rdfs:range xsd:string .
+
+:seminarLocation rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Seminar ;
+    rdfs:range xsd:string .
+
+:seminarDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Seminar ;
+    rdfs:range xsd:date .
+```",c:\Users\trion\OneDrive\Desktop\HP\Simulazione\OutputsHospitalS\owl\independent\memoryless\HospitalSCQ13_memoryless.owl,
+HospitalSCQ14,Where did a certain seminar take place?,"@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Seminar rdf:type owl:Class .
+:Cl_Hospital rdf:type owl:Class .
+:Cl_SeminarEvent rdf:type owl:Class .
+
+# Object Properties
+:hasLocation rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_SeminarEvent ;
+    rdfs:range :Cl_Hospital .
+
+:hasSeminar rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_SeminarEvent ;
+    rdfs:range :Cl_Seminar .
+
+# Data Properties
+:hasDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_SeminarEvent ;
+    rdfs:range xsd:date .
+
+# Instances
+:OspedaleRiunito rdf:type :Cl_Hospital ;
+    :hospitalName ""Ospedale Riunito delle Tre Valli""^^xsd:string .
+
+:Seminar2008 rdf:type :Cl_Seminar ;
+    rdfs:label ""Seminar on new articles""^^xsd:string .
+
+:SeminarEvent_2008 rdf:type :Cl_SeminarEvent ;
+    :hasSeminar :Seminar2008 ;
+    :hasLocation :OspedaleRiunito ;
+    :hasDate ""2008-12-01""^^xsd:date .","Is this CQ answerable by the previous RDF? No.
+
+To answer ""Where did a certain seminar take place?"", we need to model the Seminar, the Location (Hospital), and the event of holding the seminar. Since a seminar involves a topic/article, a date, and a location, we will use a pivot class `Cl_SeminarEvent` to link these entities.
+
+**Pivot Class:** `Cl_SeminarEvent` (connects `Cl_Seminar`, `Cl_Hospital`, and `xsd:date`).
+
+```turtle
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Seminar rdf:type owl:Class .
+:Cl_Hospital rdf:type owl:Class .
+:Cl_SeminarEvent rdf:type owl:Class .
+
+# Object Properties
+:hasLocation rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_SeminarEvent ;
+    rdfs:range :Cl_Hospital .
+
+:hasSeminar rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_SeminarEvent ;
+    rdfs:range :Cl_Seminar .
+
+# Data Properties
+:hasDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_SeminarEvent ;
+    rdfs:range xsd:date .
+
+# Instances
+:OspedaleRiunito rdf:type :Cl_Hospital ;
+    :hospitalName ""Ospedale Riunito delle Tre Valli""^^xsd:string .
+
+:Seminar2008 rdf:type :Cl_Seminar ;
+    rdfs:label ""Seminar on new articles""^^xsd:string .
+
+:SeminarEvent_2008 rdf:type :Cl_SeminarEvent ;
+    :hasSeminar :Seminar2008 ;
+    :hasLocation :OspedaleRiunito ;
+    :hasDate ""2008-12-01""^^xsd:date .
+```",c:\Users\trion\OneDrive\Desktop\HP\Simulazione\OutputsHospitalS\owl\independent\memoryless\HospitalSCQ14_memoryless.owl,
+HospitalSCQ15,At least one article is always presented at each seminar.,"@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Seminar rdf:type owl:Class .
+:Cl_Article rdf:type owl:Class .
+:Cl_SeminarPresentation rdf:type owl:Class .
+
+# Object Properties
+:hasPresentation rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Seminar ;
+    rdfs:range :Cl_SeminarPresentation .
+
+:presentedArticle rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_SeminarPresentation ;
+    rdfs:range :Cl_Article .
+
+# Restriction to ensure at least one article per seminar
+:Cl_Seminar rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :hasPresentation ;
+    owl:minQualifiedCardinality ""1""^^xsd:nonNegativeInteger ;
+    owl:onClass :Cl_SeminarPresentation
+] .","Is this CQ answerable by the previous RDF? No.
+
+To answer the competency question ""At least one article is always presented at each seminar,"" we need to model the relationship between `Cl_Seminar` and `Cl_Article`. Since a seminar involves the presentation of multiple articles, we use a pivot class `Cl_SeminarPresentation` to link them.
+
+**Pivot Class:** `Cl_SeminarPresentation` (connects `Cl_Seminar` and `Cl_Article`).
+
+```turtle
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Seminar rdf:type owl:Class .
+:Cl_Article rdf:type owl:Class .
+:Cl_SeminarPresentation rdf:type owl:Class .
+
+# Object Properties
+:hasPresentation rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Seminar ;
+    rdfs:range :Cl_SeminarPresentation .
+
+:presentedArticle rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_SeminarPresentation ;
+    rdfs:range :Cl_Article .
+
+# Restriction to ensure at least one article per seminar
+:Cl_Seminar rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :hasPresentation ;
+    owl:minQualifiedCardinality ""1""^^xsd:nonNegativeInteger ;
+    owl:onClass :Cl_SeminarPresentation
+] .
+```",c:\Users\trion\OneDrive\Desktop\HP\Simulazione\OutputsHospitalS\owl\independent\memoryless\HospitalSCQ15_memoryless.owl,

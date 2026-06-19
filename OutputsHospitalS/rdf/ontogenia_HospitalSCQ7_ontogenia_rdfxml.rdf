@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:nodeID="n465a0253a40f4b94b7bd9f9f3c82f135b2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.hospital-ontology.org/schema#hasRole"/>
+    <owl:someValuesFrom rdf:resource="http://www.hospital-ontology.org/schema#UnionRepresentativeRole"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#UnionRepresentativeRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.hospital-ontology.org/schema#Role"/>
+    <rdfs:subClassOf rdf:nodeID="n465a0253a40f4b94b7bd9f9f3c82f135b2"/>
+    <rdfs:label>The specific role of a union representative.</rdfs:label>
+    <owl:disjointWith rdf:resource="http://www.hospital-ontology.org/schema#Role"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Person">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>A human being involved in the hospital setting.</rdfs:label>
+    <owl:disjointWith rdf:resource="http://www.hospital-ontology.org/schema#UnionGroup"/>
+    <owl:disjointWith rdf:resource="http://www.hospital-ontology.org/schema#Role"/>
+    <owl:disjointWith rdf:resource="http://www.hospital-ontology.org/schema#Membership"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Membership">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>An n-ary relation representing a person's role in a group at a specific time.</rdfs:label>
+    <owl:equivalentClass rdf:nodeID="n465a0253a40f4b94b7bd9f9f3c82f135b1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#endTime">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#Membership"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label>The end date of the role.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#hasRole">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#Membership"/>
+    <rdfs:range rdf:resource="http://www.hospital-ontology.org/schema#Role"/>
+    <rdfs:label>The role held within the membership context.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#hasMembership">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#Person"/>
+    <rdfs:range rdf:resource="http://www.hospital-ontology.org/schema#Membership"/>
+    <rdfs:label>Links a person to their membership record.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#startTime">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#Membership"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    <rdfs:label>The start date of the role.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#inGroup">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#Membership"/>
+    <rdfs:range rdf:resource="http://www.hospital-ontology.org/schema#UnionGroup"/>
+    <rdfs:label>The union group associated with the membership.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#UnionGroup">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>A group or organization representing staff members.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n465a0253a40f4b94b7bd9f9f3c82f135b1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.hospital-ontology.org/schema#inGroup"/>
+    <owl:someValuesFrom rdf:resource="http://www.hospital-ontology.org/schema#UnionGroup"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Role">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>A specific function or position held by a person.</rdfs:label>
+  </rdf:Description>
+</rdf:RDF>

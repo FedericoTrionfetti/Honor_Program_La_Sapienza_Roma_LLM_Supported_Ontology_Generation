@@ -1,0 +1,36 @@
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Seminar rdf:type owl:Class .
+:Cl_Article rdf:type owl:Class .
+:Cl_Presentation rdf:type owl:Class .
+
+# Object Properties
+:hasPresentation rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Seminar ;
+    rdfs:range :Cl_Presentation .
+
+:presentedArticle rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Presentation ;
+    rdfs:range :Cl_Article .
+
+:inSeminar rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Presentation ;
+    rdfs:range :Cl_Seminar .
+
+# Data Properties
+:articleTitle rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Article ;
+    rdfs:range xsd:string .
+
+:seminarLocation rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Seminar ;
+    rdfs:range xsd:string .
+
+:seminarDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Seminar ;
+    rdfs:range xsd:date .

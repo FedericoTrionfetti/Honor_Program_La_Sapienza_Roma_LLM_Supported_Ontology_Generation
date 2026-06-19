@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#heldInHospital">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.hospital-ontology.org/schema#tookPlaceAt"/>
+    <rdfs:label>Relates a seminar specifically to the hospital where it was held.</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#Seminar"/>
+    <rdfs:range rdf:resource="http://www.hospital-ontology.org/schema#Hospital"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Seminar">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>A meeting or event where articles are presented and discussed.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Location">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>A physical place or facility.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#hasSeminarLocation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>The name or identifier of the location where the seminar took place.</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#Seminar"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#tookPlaceAt">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>Relates an event to the location where it occurred.</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.hospital-ontology.org/schema#Seminar"/>
+    <rdfs:range rdf:resource="http://www.hospital-ontology.org/schema#Location"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#SeminarAtHospital">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.hospital-ontology.org/schema#Seminar"/>
+    <rdfs:subClassOf rdf:nodeID="ndaad8e280f9c4e3ab7f89719cdbb8d49b1"/>
+    <rdfs:label>A seminar that is restricted to taking place at a hospital.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#OspedaleRiunitoDelleTreValli">
+    <rdfs:subClassOf rdf:resource="http://www.hospital-ontology.org/schema#Hospital"/>
+    <rdfs:label>The specific hospital mentioned in the scenario.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#Hospital">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>A healthcare institution providing medical care.</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.hospital-ontology.org/schema#">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="ndaad8e280f9c4e3ab7f89719cdbb8d49b1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://www.hospital-ontology.org/schema#heldInHospital"/>
+    <owl:someValuesFrom rdf:resource="http://www.hospital-ontology.org/schema#Hospital"/>
+  </rdf:Description>
+</rdf:RDF>

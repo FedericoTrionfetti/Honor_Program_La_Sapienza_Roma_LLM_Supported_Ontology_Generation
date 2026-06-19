@@ -1,0 +1,5 @@
+Combinazione,✅ Modellate,⚠️ Minor Issue,❌ Non modellate,Score Severo,Score Rilassato
+Independent × Memoryless,7,5,3,7/15 (46.7%),12/15 (80.0%)
+Independent × Ontogenia,7,7,1,7/15 (46.7%),14/15 (93.3%)
+Incremental × Memoryless,15,0,0,15/15 (100.0%),15/15 (100.0%)
+Incremental × Ontogenia,3,4,8,3/15 (20.0%),7/15 (46.7%)

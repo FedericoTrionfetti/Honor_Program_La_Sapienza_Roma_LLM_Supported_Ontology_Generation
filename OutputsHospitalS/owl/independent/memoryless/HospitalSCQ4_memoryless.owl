@@ -1,0 +1,27 @@
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Hospital rdf:type owl:Class .
+:Cl_City rdf:type owl:Class .
+
+# Data Properties
+:hasName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Hospital ;
+    rdfs:range xsd:string .
+
+# Object Properties
+:isLocatedIn rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Hospital ;
+    rdfs:range :Cl_City .
+
+# Instances (Example based on story)
+:OspedaleRiunito rdf:type :Cl_Hospital ;
+    :hasName "Ospedale Riunito delle Tre Valli" ;
+    :isLocatedIn :NoceraInferiore .
+
+:NoceraInferiore rdf:type :Cl_City ;
+    :hasName "Nocera Inferiore" .

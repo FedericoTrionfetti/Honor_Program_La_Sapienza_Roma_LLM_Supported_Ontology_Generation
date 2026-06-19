@@ -1,0 +1,31 @@
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_City rdf:type owl:Class .
+:Cl_Country rdf:type owl:Class .
+
+# Data Properties
+:hasCityName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_City ;
+    rdfs:range xsd:string .
+
+:hasCountryName rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_Country ;
+    rdfs:range xsd:string .
+
+# Object Properties
+:isLocatedIn rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_City ;
+    rdfs:range :Cl_Country .
+
+# Instances (Example based on story)
+:NoceraInferiore rdf:type :Cl_City ;
+    :hasCityName "Nocera Inferiore" ;
+    :isLocatedIn :Italy .
+
+:Italy rdf:type :Cl_Country ;
+    :hasCountryName "Italy" .

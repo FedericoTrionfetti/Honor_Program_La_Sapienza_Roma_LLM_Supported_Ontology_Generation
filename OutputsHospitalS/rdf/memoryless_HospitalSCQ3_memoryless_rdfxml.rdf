@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns="http://www.example.org/test#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://www.example.org/test#Cl_Employment">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#Employment_001">
+    <rdf:type rdf:resource="http://www.example.org/test#Cl_Employment"/>
+    <employedAt rdf:resource="http://www.example.org/test#OspedaleRiunitoDelleTreValli"/>
+    <startDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2001-09-21</startDate>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#startDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.example.org/test#Cl_Employment"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#PasqualeDiGennaro">
+    <rdf:type rdf:resource="http://www.example.org/test#Cl_Person"/>
+    <hasEmployment rdf:resource="http://www.example.org/test#Employment_001"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#employedAt">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.example.org/test#Cl_Employment"/>
+    <rdfs:range rdf:resource="http://www.example.org/test#Cl_Hospital"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#hasEmployment">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.example.org/test#Cl_Person"/>
+    <rdfs:range rdf:resource="http://www.example.org/test#Cl_Employment"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#OspedaleRiunitoDelleTreValli">
+    <rdf:type rdf:resource="http://www.example.org/test#Cl_Hospital"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#Cl_Hospital">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#Cl_Person">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Class"/>
+  </rdf:Description>
+</rdf:RDF>

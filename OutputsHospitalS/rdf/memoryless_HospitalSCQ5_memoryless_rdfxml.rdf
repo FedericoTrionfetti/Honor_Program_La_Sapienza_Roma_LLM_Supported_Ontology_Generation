@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns="http://www.example.org/test#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://www.example.org/test#Italy">
+    <rdf:type rdf:resource="http://www.example.org/test#Cl_Country"/>
+    <hasCountryName>Italy</hasCountryName>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#hasCountryName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.example.org/test#Cl_Country"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#Cl_City">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#isLocatedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://www.example.org/test#Cl_City"/>
+    <rdfs:range rdf:resource="http://www.example.org/test#Cl_Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#Cl_Country">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#hasCityName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.example.org/test#Cl_City"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.example.org/test#NoceraInferiore">
+    <rdf:type rdf:resource="http://www.example.org/test#Cl_City"/>
+    <hasCityName>Nocera Inferiore</hasCityName>
+    <isLocatedIn rdf:resource="http://www.example.org/test#Italy"/>
+  </rdf:Description>
+</rdf:RDF>

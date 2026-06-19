@@ -1,0 +1,27 @@
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Seminar rdf:type owl:Class .
+:Cl_Article rdf:type owl:Class .
+:Cl_SeminarPresentation rdf:type owl:Class .
+
+# Object Properties
+:hasPresentation rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Seminar ;
+    rdfs:range :Cl_SeminarPresentation .
+
+:presentedArticle rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_SeminarPresentation ;
+    rdfs:range :Cl_Article .
+
+# Restriction to ensure at least one article per seminar
+:Cl_Seminar rdfs:subClassOf [
+    rdf:type owl:Restriction ;
+    owl:onProperty :hasPresentation ;
+    owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass :Cl_SeminarPresentation
+] .

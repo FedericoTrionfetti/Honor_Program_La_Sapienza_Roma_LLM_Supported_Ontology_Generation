@@ -1,0 +1,28 @@
+@prefix : <http://www.example.org/test#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Classes
+:Cl_Person rdf:type owl:Class .
+:Cl_Degree rdf:type owl:Class .
+:Cl_StudyPeriod rdf:type owl:Class .
+
+# Object Properties
+:hasStudyPeriod rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_Person ;
+    rdfs:range :Cl_StudyPeriod .
+
+:refersToDegree rdf:type owl:ObjectProperty ;
+    rdfs:domain :Cl_StudyPeriod ;
+    rdfs:range :Cl_Degree .
+
+# Data Properties
+:startDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_StudyPeriod ;
+    rdfs:range xsd:date .
+
+:endDate rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Cl_StudyPeriod ;
+    rdfs:range xsd:date .
